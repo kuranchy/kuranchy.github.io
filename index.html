@@ -121,24 +121,6 @@
       border-radius: 8px;
     }
 
-    /* Nav link active/hover */
-    .nav-link {
-      position: relative;
-      transition: color 0.2s ease-out;
-    }
-    .nav-link::after {
-      content: '';
-      position: absolute;
-      bottom: -2px;
-      left: 0;
-      width: 0;
-      height: 1.5px;
-      background: #3A62DB;
-      border-radius: 2px;
-      transition: width 0.2s ease-out;
-    }
-    .nav-link:hover::after { width: 100%; }
-
     /* Collapsible experience cards */
     .experience-card {
       transition: box-shadow 0.2s ease-out, transform 0.2s ease-out;
@@ -209,7 +191,8 @@
       }
       .nav-desktop { justify-content: center; }
       .nav-desktop > span { display: none; }
-      .nav-desktop > div { gap: 12px; font-size: 13px; }
+      .nav-links { font-size: 13px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10px, #000 calc(100% - 10px), transparent); mask-image: linear-gradient(90deg, transparent, #000 10px, #000 calc(100% - 10px), transparent); }
+      .nav-link { padding: 6px 10px; }
       .hero-name { font-size: 2.8rem !important; line-height: 1.1; }
       .hero-tagline { font-size: 1.25rem !important; }
     }
@@ -279,6 +262,58 @@
     /* Keep muted text readable (4.5:1 or better) */
     .text-ink\/25, .text-ink\/35, .text-ink\/40, .text-ink\/45, .text-ink\/50, .text-ink\/55, .text-ink\/60 { color: rgba(44,35,37,0.75) !important; }
 
+    /* ---- Current-section nav: a papad-gold pill behind the active link ---- */
+    section[id] { scroll-margin-top: 0.5rem; }
+    .nav-links { position: relative; display: flex; gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-pill { position: absolute; top: 0; left: 0; height: 100%; background: #FFC95C; opacity: 0; clip-path: inset(0 100% 0 0 round 999px); transition: clip-path 0.28s ease-out, opacity 0.2s ease-out; pointer-events: none; }
+    .nav-link { position: relative; flex: none; padding: 6px 12px; border-radius: 999px; white-space: nowrap; transition: color 0.2s ease-out; }
+    .nav-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .nav-link:focus-visible { outline: 2px solid #3A62DB; outline-offset: -2px; }
+    .nav-link[aria-current="true"] { color: #2C2325; text-decoration: none; }
+
+    /* Project clips */
+    .clip { position: relative; }
+    .clip picture { display: block; }
+    .clip-btn { position: absolute; left: 10px; bottom: 10px; z-index: 6; width: 34px; height: 34px; border-radius: 999px; background: #FDF9F2; color: #2C2325; border: 2px solid #2C2325; display: flex; align-items: center; justify-content: center; transition: transform 0.18s ease-out; }
+    .clip-btn[hidden] { display: none; }
+    .clip-btn:hover { transform: scale(1.08); }
+    .clip-btn:focus-visible { outline: 3px solid #3A62DB; outline-offset: 2px; }
+    .clip-btn .i-play, .clip-btn[aria-pressed="true"] .i-pause { display: none; }
+    .clip-btn[aria-pressed="true"] .i-play { display: block; }
+    @media (prefers-reduced-motion: reduce) { .clip-btn { display: none; } }
+
+    /* halfread: highlighter */
+    .hl { background: linear-gradient(#FFC4DA, #FFC4DA) 0 88% / 100% 72% no-repeat; padding: 0 3px; transition: background-size 0.7s ease-out; }
+    .hl-wait .hl:not(.in) { background-size: 0 72%; }
+
+    /* BriefReady: hand-drawn underlines and a connector */
+    .scribble { position: relative; display: inline-block; }
+    .scribble::after { content: ''; position: absolute; left: 0; right: 0; bottom: -7px; height: 8px; background: var(--line) center / 100% 100% no-repeat; clip-path: inset(0 0 0 0); }
+    .scribble-mint { --line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'%3E%3Cpath d='M1 5 Q30 2 55 4 T99 3' stroke='%232FBF8F' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); }
+    .scribble-orange { --line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'%3E%3Cpath d='M1 4 Q25 7 50 4 T99 5' stroke='%23F29A2E' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); }
+    .scribble-pink { --line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'%3E%3Cpath d='M1 6 Q40 1 65 5 T99 2' stroke='%23F0639A' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); }
+    .link-line { display: block; width: 160px; height: 56px; margin-left: 12%; overflow: visible; }
+    .link-line.alt { margin-left: auto; margin-right: 12%; transform: scaleX(-1); }
+
+    /* Plux: skills held like a hand of cards */
+    @media (min-width: 1024px) {
+      .hand.grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 14px 6px 22px; }
+      .hand > div { transform-origin: 50% 100%; transform: translateY(var(--y)) rotate(var(--r)); transition: translate 0.2s ease-out, rotate 0.2s ease-out, box-shadow 0.2s ease-out; border: 1.5px solid rgba(44,35,37,0.14); padding: 1.25rem; }
+      .hand > div:nth-child(1) { --r: -3.5deg; --y: 16px; --x: 150%; }
+      .hand > div:nth-child(2) { --r: -1.2deg; --y: 0px; --x: 50%; }
+      .hand > div:nth-child(3) { --r: 1.2deg; --y: 0px; --x: -50%; }
+      .hand > div:nth-child(4) { --r: 3.5deg; --y: 16px; --x: -150%; }
+      .hand > div:hover, .hand > div:focus-visible { translate: 0 -14px; rotate: calc(var(--r) * -1); box-shadow: 10px 12px 0 rgba(44,35,37,0.12); z-index: 2; }
+    }
+    .hand > div:focus-visible { outline: 3px solid #3A62DB; outline-offset: 3px; }
+    .metric-number { font-variant-numeric: tabular-nums; }
+
+    /* Papad buddy riding the bitten edge */
+    .buddy { display: none; }
+    .buddy .eyes { transform-box: fill-box; transform-origin: center; }
+    @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+
     /* ---- Scroll design. Static layout first; motion only as an enhancement ---- */
     h2 { text-wrap: balance; }
     .eaten { display: none; }
@@ -337,6 +372,15 @@
         .mega .l { animation: mega-part linear both; animation-timeline: view(); animation-range: entry 30% entry 100%; }
         .mega .r { animation: mega-part linear both; animation-timeline: view(); animation-range: entry 30% entry 100%; }
         .finale:has(.mega:hover) .mega span { animation: none; }
+        .buddy { display: block; position: fixed; top: 0; left: 0; width: calc(100% - 24px); z-index: 61; pointer-events: none; animation: eat linear both; animation-timeline: scroll(root); }
+        .buddy svg { display: block; width: 24px; height: 20px; }
+        .buddy .eyes { animation: blink 4s infinite; }
+        .link-line { animation: unroll linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+        .scribble::after { animation: unroll-x linear both; animation-timeline: view(); animation-range: entry 40% cover 35%; }
+        @media (min-width: 1024px) {
+          .hand { view-timeline: --hand block; }
+          .hand > div { animation: deal linear both; animation-timeline: --hand; animation-range: entry 20% cover 38%; }
+        }
 
         @media (min-width: 1024px) and (min-height: 700px) {
           .stack { view-timeline: --stack block; }
@@ -354,6 +398,9 @@
         }
       }
     }
+    @keyframes unroll { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(-4px); } }
+    @keyframes unroll-x { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+    @keyframes deal { from { transform: translateX(var(--x)) rotate(0deg); } }
     @keyframes eat { to { transform: translateX(100%); } }
     @keyframes k-in { from { transform: translateX(var(--from)); } }
     @keyframes slide { from { transform: translateX(8%); } to { transform: translateX(-55%); } }
@@ -396,16 +443,21 @@
  </head>
  <body class="bg-canvas font-body" style="font-family: 'Space Grotesk', sans-serif;">
   <div id="top"></div>
+  <div class="buddy" aria-hidden="true">
+    <svg viewBox="0 0 24 20"><path d="M8 16v3M16 16v3" stroke="#2C2325" stroke-width="1.8" stroke-linecap="round"/><path d="M12 1C18 .8 21.5 4 21.3 9C21.5 14 17.5 17.2 12 17C6.500 17.200 2.500 14 2.700 9C2.500 4 6 .8 12 1Z" fill="#FFC95C" stroke="#2C2325" stroke-width="1.5"/><g class="eyes" fill="#2C2325"><circle cx="8.800" cy="8" r="1.500"/><circle cx="15.200" cy="8" r="1.500"/></g><path d="M10 12q2 1.600 4 0" fill="none" stroke="#2C2325" stroke-width="1.200" stroke-linecap="round"/></svg>
+  </div>
   <div id="app-wrapper" class="w-full min-h-full">
     <div class="eaten" aria-hidden="true"></div>
 
     <!-- Floating Navigation -->
     <nav class="fixed top-5 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-xl sm:max-w-2xl">
-      <div class="bg-white/92 backdrop-blur-md rounded-full px-5 py-2.5 card-shadow flex items-center justify-between nav-desktop" style="background-color: rgba(255,255,255,0.94); box-shadow: 4px 4px 0px rgba(0,0,0,0.07), 0 2px 20px rgba(0,0,0,0.06);">
+      <div class="bg-white/92 backdrop-blur-md rounded-full px-3 sm:px-5 py-2 card-shadow flex items-center justify-between gap-3 nav-desktop" style="background-color: rgba(255,255,255,0.94); box-shadow: 4px 4px 0px rgba(0,0,0,0.07), 0 2px 20px rgba(0,0,0,0.06);">
         <span class="font-handwritten text-2xl text-coral select-none">AK</span>
-        <div class="flex gap-5 text-sm font-body font-medium">
+        <div class="nav-links text-sm font-body font-medium">
+          <span class="nav-pill" aria-hidden="true"></span>
           <a href="#about" class="nav-link text-ink/70 hover:text-coral">About</a>
           <a href="#experience" class="nav-link text-ink/70 hover:text-coral">Journey</a>
+          <a href="#projects" class="nav-link text-ink/70 hover:text-coral">Projects</a>
           <a href="#leadership" class="nav-link text-ink/70 hover:text-coral">Leadership</a>
           <a href="#skills" class="nav-link text-ink/70 hover:text-coral">Skills</a>
           <a href="#contact" class="nav-link text-ink/70 hover:text-coral">Contact</a>
@@ -494,11 +546,11 @@
               <div class="font-body text-xs text-ink/50 mt-1 font-medium tracking-wide uppercase">Internships</div>
             </div>
             <div class="text-center sm:text-left">
-              <div class="metric-number text-ink">7</div>
+              <div class="metric-number text-ink" data-count>7</div>
               <div class="font-body text-xs text-ink/50 mt-1 font-medium tracking-wide uppercase">Member team led</div>
             </div>
             <div class="text-center sm:text-left">
-              <div class="metric-number text-ink">80K</div>
+              <div class="metric-number text-ink" data-count>80K</div>
               <div class="font-body text-xs text-ink/50 mt-1 font-medium tracking-wide uppercase">AI-agent chats analyzed</div>
             </div>
             <div class="text-center sm:text-left">
@@ -525,10 +577,10 @@
           <!-- Main bio card -->
           <div class="md:col-span-2 bg-white p-7 sm:p-9 rounded-3xl card-shadow card-hover" style="transform: rotate(-0.4deg);">
             <p id="about-intro" class="font-body text-base sm:text-lg text-ink/80 leading-relaxed mb-5">
-              I'm a <span class="bg-coral/15 px-2 py-0.5 rounded font-medium text-coral">hands-on AI product builder</span> working at the <span class="bg-coral/15 px-2 py-0.5 rounded font-medium">intersection of technology, strategy, and execution</span>. With a dual foundation in Computer Science (IIT Patna) and Digital Business Management (IIM Bodh Gaya), I combine engineering rigor with business strategy.
+              I'm a <span class="hl font-medium">hands-on AI product builder</span> working at the <span class="hl font-medium">intersection of technology, strategy, and execution</span>. With a dual foundation in Computer Science (IIT Patna) and Digital Business Management (IIM Bodh Gaya), I combine engineering rigor with business strategy.
             </p>
             <p class="font-body text-base sm:text-lg text-ink/75 leading-relaxed">
-              I like the part where a vague problem becomes something people can use. I talk to users, write the PRD, build with the team, and then check whether the AI is actually right. I've owned evals for an AI tutor, led a 7-member team to a working AI-agent system in 6 days, and launched a website, admin panel and CRM for a real institute, with a month of live support afterwards.
+              I like the part where a vague problem becomes something people can use. I talk to users, write the PRD, build with the team, and then <span class="hl">check whether the AI is actually right</span>. I've owned evals for an AI tutor, led a 7-member team to a working AI-agent system in 6 days, and launched a website, admin panel and CRM for a real institute, with a month of live support afterwards.
             </p>
           </div>
 
@@ -600,7 +652,7 @@
       </div>
     </section>
 
-    <section id="experience" class="py-20 px-5 sm:px-8 bg-cream relative overflow-hidden">
+    <section id="experience" class="py-20 px-5 sm:px-8 bg-cream relative overflow-clip">
       <div class="absolute top-0 right-0 w-72 h-72 bg-coral/8 rounded-full blur-3xl pointer-events-none"></div>
       <div class="max-w-6xl mx-auto relative">
         <div class="flex flex-wrap items-end gap-3 mb-4">
@@ -611,7 +663,7 @@
           Product internships where I translated research into decisions, coordinated cross-functional execution, and brought clarity to chaos. All of it fairly normal.
         </p>
 
-        <div class="space-y-7">
+        <div>
 
           <div class="experience-card bg-white rounded-3xl p-6 sm:p-8 card-shadow relative" id="exp-1">
             <div class="experience-header mb-5" onclick="toggleExperience(event)">
@@ -619,7 +671,7 @@
               <div class="flex-1 min-w-0">
                 <div class="flex flex-wrap items-center gap-3">
                   <span class="bg-coral/15 text-coral px-3 py-1 rounded-full font-body text-xs font-semibold">Oct 2025 – Present</span>
-                  <div class="flex items-center gap-2.5"><img src="https://res.cloudinary.com/djs8jpcpm/image/upload/v1771353235/INditronix_logo_hgxat5.jpg" alt="Inditronix AI Labs" loading="lazy" class="company-logo" onerror="this.style.display='none';"><a href="https://inditronixailabs.com/" target="_blank" rel="noopener noreferrer" class="font-display font-bold text-lg sm:text-xl text-ink hover:text-coral transition-colors duration-200">Inditronix AI Labs</a></div>
+                  <div class="flex items-center gap-2.5"><img src="https://res.cloudinary.com/djs8jpcpm/image/upload/v1771353235/INditronix_logo_hgxat5.jpg" alt="Inditronix AI Labs" loading="lazy" class="company-logo" onerror="this.style.display='none';"><a href="https://inditronixailabs.com/" target="_blank" rel="noopener noreferrer" class="font-display font-bold text-lg sm:text-xl text-ink hover:text-coral transition-colors duration-200 scribble scribble-mint">Inditronix AI Labs</a></div>
                   <span class="font-body text-ink/60 text-xs">On-site, IC IIT Patna</span>
                 </div>
               </div>
@@ -648,13 +700,15 @@
             </div>
           </div>
 
+          <svg class="link-line" viewBox="0 0 160 56" fill="none" aria-hidden="true"><path d="M20 0 C20 26 4 30 40 30 H112 C148 30 140 34 140 56" stroke="#2C2325" stroke-width="2" stroke-linecap="round"/></svg>
+
           <div class="experience-card bg-white rounded-3xl p-6 sm:p-8 card-shadow relative" id="exp-2" style="transform: rotate(0.25deg);">
             <div class="experience-header mb-5" onclick="toggleExperience(event)">
               <span class="toggle-icon">▼</span>
               <div class="flex-1 min-w-0">
                 <div class="flex flex-wrap items-center gap-3">
                   <span class="bg-coral/15 text-coral px-3 py-1 rounded-full font-body text-xs font-semibold">May – Jul 2026</span>
-                  <div class="flex items-center gap-2.5"><span class="font-display font-bold text-lg sm:text-xl text-ink">Shiksha Classes</span></div>
+                  <div class="flex items-center gap-2.5"><span class="font-display font-bold text-lg sm:text-xl text-ink scribble scribble-orange">Shiksha Classes</span></div>
                   <span class="font-body text-ink/60 text-xs">Bhandara, Maharashtra</span>
                 </div>
               </div>
@@ -683,13 +737,15 @@
             </div>
           </div>
 
+          <svg class="link-line alt" viewBox="0 0 160 56" fill="none" aria-hidden="true"><path d="M20 0 C20 26 4 30 40 30 H112 C148 30 140 34 140 56" stroke="#2C2325" stroke-width="2" stroke-linecap="round"/></svg>
+
           <div class="experience-card bg-white rounded-3xl p-6 sm:p-8 card-shadow relative" id="exp-3">
             <div class="experience-header mb-5" onclick="toggleExperience(event)">
               <span class="toggle-icon">▼</span>
               <div class="flex-1 min-w-0">
                 <div class="flex flex-wrap items-center gap-3">
                   <span class="bg-coral/15 text-coral px-3 py-1 rounded-full font-body text-xs font-semibold">Oct – Dec 2025</span>
-                  <div class="flex items-center gap-2.5"><img src="https://res.cloudinary.com/djs8jpcpm/image/upload/v1771353171/Skillify_Logo_dtjkvm.jpg" alt="SkillifyMe" loading="lazy" class="company-logo" onerror="this.style.display='none';"><a href="https://www.skillifyme.co.in/" target="_blank" rel="noopener noreferrer" class="font-display font-bold text-lg sm:text-xl text-ink hover:text-coral transition-colors duration-200">SkillifyMe</a></div>
+                  <div class="flex items-center gap-2.5"><img src="https://res.cloudinary.com/djs8jpcpm/image/upload/v1771353171/Skillify_Logo_dtjkvm.jpg" alt="SkillifyMe" loading="lazy" class="company-logo" onerror="this.style.display='none';"><a href="https://www.skillifyme.co.in/" target="_blank" rel="noopener noreferrer" class="font-display font-bold text-lg sm:text-xl text-ink hover:text-coral transition-colors duration-200 scribble scribble-pink">SkillifyMe</a></div>
                   <span class="font-body text-ink/60 text-xs">Remote</span>
                 </div>
               </div>
@@ -737,7 +793,7 @@
         <div class="stack flex flex-col gap-6 mb-8">
 
           <div class="project-card bite flex flex-col lg:flex-row lg:items-center bg-white rounded-3xl card-shadow" style="--i:0">
-            <div class="lg:w-3/5 overflow-hidden"><img src="assets/plux.jpg" alt="Plux Today screen showing the next study task" loading="lazy" width="1200" height="750" class="project-img block w-full h-auto"></div>
+            <div class="clip lg:w-3/5 overflow-hidden"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/plux.jpg"><img src="assets/demo-plux.webp" onerror="this.onerror=null;this.src='assets/plux.jpg';this.closest('.clip').querySelector('button').hidden=true" alt="Plux Today screen showing the next study task" loading="lazy" width="1200" height="750" class="project-img block w-full h-auto"></picture><button type="button" class="clip-btn" data-still="assets/plux.jpg" data-clip="assets/demo-plux.webp" aria-pressed="false" aria-label="Pause Plux demo"><svg class="i-pause" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor"/></svg><svg class="i-play" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div>
             <div class="lg:w-2/5 p-6 lg:p-8 flex flex-col">
               <h3 class="font-display text-2xl sm:text-3xl font-bold text-ink mb-2">Plux</h3>
               <p class="font-body text-sm text-ink/70 mb-4 leading-relaxed">AI tutor that plans a student's degree. As Tech PM in a 6-member team at Inter IIT Tech Meet 15.0, I owned evals and the knowledge base. Evaluated 88 live chat turns at $0.005 and 3.7 seconds each; 20 hostile prompts, no data leaks.</p>
@@ -754,7 +810,7 @@
           </div>
 
           <div class="project-card bite flex flex-col lg:flex-row-reverse lg:items-center bg-white rounded-3xl card-shadow" style="--i:1">
-            <div class="lg:w-3/5 overflow-hidden"><img src="assets/briefready.jpg" alt="BriefReady home page with a sample client message and what is missing from it" loading="lazy" width="1200" height="750" class="project-img block w-full h-auto"></div>
+            <div class="clip lg:w-3/5 overflow-hidden"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/briefready.jpg"><img src="assets/demo-briefready.webp" onerror="this.onerror=null;this.src='assets/briefready.jpg';this.closest('.clip').querySelector('button').hidden=true" alt="BriefReady home page with a sample client message and what is missing from it" loading="lazy" width="1200" height="750" class="project-img block w-full h-auto"></picture><button type="button" class="clip-btn" data-still="assets/briefready.jpg" data-clip="assets/demo-briefready.webp" aria-pressed="false" aria-label="Pause BriefReady demo"><svg class="i-pause" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor"/></svg><svg class="i-play" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div>
             <div class="lg:w-2/5 p-6 lg:p-8 flex flex-col">
               <h3 class="font-display text-2xl sm:text-3xl font-bold text-ink mb-2">BriefReady</h3>
               <p class="font-body text-sm text-ink/70 mb-4 leading-relaxed">Turns vague client messages into a project brief, a short reply and a deliverables checklist. Cut points wrongly marked as confirmed from 102 to 8 (of 276) against a plain Gemini prompt on a 40-message synthetic test. 1,587 unit tests pass.</p>
@@ -772,7 +828,7 @@
           </div>
 
           <div class="project-card bite flex flex-col lg:flex-row lg:items-center bg-white rounded-3xl card-shadow" style="--i:2">
-            <div class="lg:w-3/5 overflow-hidden"><img src="assets/halfread.jpg" alt="halfread demo asking why an AI might say not found" loading="lazy" width="1200" height="750" class="project-img block w-full h-auto"></div>
+            <div class="clip lg:w-3/5 overflow-hidden"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/halfread.jpg"><img src="assets/demo-halfread.webp" onerror="this.onerror=null;this.src='assets/halfread.jpg';this.closest('.clip').querySelector('button').hidden=true" alt="halfread demo asking why an AI might say not found" loading="lazy" width="1200" height="750" class="project-img block w-full h-auto"></picture><button type="button" class="clip-btn" data-still="assets/halfread.jpg" data-clip="assets/demo-halfread.webp" aria-pressed="false" aria-label="Pause halfread demo"><svg class="i-pause" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor"/></svg><svg class="i-play" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div>
             <div class="lg:w-2/5 p-6 lg:p-8 flex flex-col">
               <h3 class="font-display text-2xl sm:text-3xl font-bold text-ink mb-2">halfread</h3>
               <p class="font-body text-sm text-ink/70 mb-4 leading-relaxed">Found an open-source AI document reader silently dropping text in 228 of 510 contracts. Built a fix that cut that to 0 and opened a pull request to the original project.</p>
@@ -789,7 +845,7 @@
           </div>
 
           <div class="project-card bite flex flex-col lg:flex-row-reverse lg:items-center bg-white rounded-3xl card-shadow" style="--i:3">
-            <div class="lg:w-3/5 overflow-hidden"><img src="assets/vesta.jpg" alt="Vesta crash testing results table" loading="lazy" width="1200" height="750" class="project-img block w-full h-auto"></div>
+            <div class="clip lg:w-3/5 overflow-hidden"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/vesta.jpg"><img src="assets/demo-vesta.webp" onerror="this.onerror=null;this.src='assets/vesta.jpg';this.closest('.clip').querySelector('button').hidden=true" alt="Vesta crash testing results table" loading="lazy" width="1200" height="750" class="project-img block w-full h-auto"></picture><button type="button" class="clip-btn" data-still="assets/vesta.jpg" data-clip="assets/demo-vesta.webp" aria-pressed="false" aria-label="Pause Vesta demo"><svg class="i-pause" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor"/></svg><svg class="i-play" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div>
             <div class="lg:w-2/5 p-6 lg:p-8 flex flex-col">
               <h3 class="font-display text-2xl sm:text-3xl font-bold text-ink mb-2">Vesta</h3>
               <p class="font-body text-sm text-ink/70 mb-4 leading-relaxed">Crash-safe state store for AI agents. Lost 0 of 800 confirmed writes across 20 simulated power-loss runs.</p>
@@ -806,7 +862,7 @@
           </div>
 
           <div class="project-card bite flex flex-col lg:flex-row lg:items-center bg-white rounded-3xl card-shadow" style="--i:4">
-            <div class="lg:w-3/5 overflow-hidden"><img src="assets/nexus-loop.jpg" alt="Nexus Loop issues dashboard with fixes awaiting a decision" loading="lazy" width="1200" height="750" class="project-img block w-full h-auto"></div>
+            <div class="clip lg:w-3/5 overflow-hidden"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/nexus-loop.jpg"><img src="assets/demo-nexus-loop.webp" onerror="this.onerror=null;this.src='assets/nexus-loop.jpg';this.closest('.clip').querySelector('button').hidden=true" alt="Nexus Loop issues dashboard with fixes awaiting a decision" loading="lazy" width="1200" height="750" class="project-img block w-full h-auto"></picture><button type="button" class="clip-btn" data-still="assets/nexus-loop.jpg" data-clip="assets/demo-nexus-loop.webp" aria-pressed="false" aria-label="Pause Nexus Loop demo"><svg class="i-pause" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor"/></svg><svg class="i-play" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div>
             <div class="lg:w-2/5 p-6 lg:p-8 flex flex-col">
               <h3 class="font-display text-2xl sm:text-3xl font-bold text-ink mb-2">Nexus Loop</h3>
               <p class="font-body text-sm text-ink/70 mb-4 leading-relaxed">Led a 7-member team at Yellow.ai TechQuest and delivered in 6 days. It finds regressions across 80K AI-agent conversations, diagnoses the root cause, and replays proposed fixes before a human approves them.</p>
@@ -925,7 +981,7 @@
 
               <div class="flex flex-wrap items-center gap-3">
                 <div class="bg-sunshine px-5 py-4 rounded-2xl text-center" style="transform: rotate(-1.5deg);">
-                  <span class="metric-number text-ink block">2500+</span>
+                  <span class="metric-number text-ink block" data-count>2500+</span>
                   <span class="font-body text-xs text-ink/55 mt-1 block font-medium">Students Reached</span>
                 </div>
                 <div class="bg-lavender px-5 py-4 rounded-2xl text-center" style="transform: rotate(2deg);">
@@ -961,7 +1017,7 @@
 
               <div class="flex flex-wrap items-center gap-3">
                 <div class="bg-sunshine px-5 py-4 rounded-2xl text-center" style="transform: rotate(1.5deg);">
-                  <span class="metric-number text-ink block">1000+</span>
+                  <span class="metric-number text-ink block" data-count>1000+</span>
                   <span class="font-body text-xs text-ink/55 mt-1 block font-medium">Attendees</span>
                 </div>
                 <div class="bg-lavender px-5 py-4 rounded-2xl text-center" style="transform: rotate(-2deg);">
@@ -981,7 +1037,7 @@
             <p class="font-body text-sm text-ink/75 mt-1">Finance Club. Created a PM case book for club members.</p>
           </div>
           <div class="bg-sunshine/40 rounded-3xl p-6">
-            <span class="font-body text-xs text-ink/70 font-medium">2025</span>
+            <span class="font-body text-xs text-ink/70 font-medium">Jul 2025 – Jul 2026</span>
             <h3 class="font-display font-bold text-lg text-ink mt-1">JEE Mentor</h3>
             <p class="font-body text-sm text-ink/75 mt-1">Shiksha Classes Bhandara. Mentored 8 JEE aspirants.</p>
           </div>
@@ -992,7 +1048,7 @@
     <div class="section-divider max-w-5xl w-full"></div>
 
     <!-- Skills Section -->
-    <section id="skills" class="py-20 px-5 sm:px-8 bg-cream relative overflow-hidden">
+    <section id="skills" class="py-20 px-5 sm:px-8 bg-cream relative overflow-clip">
       <div class="absolute bottom-0 left-0 w-56 h-56 bg-mint/15 rounded-full blur-3xl pointer-events-none"></div>
       <div class="max-w-6xl mx-auto relative">
         <div class="flex flex-wrap items-end gap-3 mb-4">
@@ -1001,8 +1057,8 @@
         </div>
         <div class="h-px bg-ink/8 mb-10 max-w-2xl"></div>
 
-        <div class="grid sm:grid-cols-2 gap-6">
-          <div class="bg-white rounded-3xl p-6 card-shadow card-hover">
+        <div class="hand grid sm:grid-cols-2 gap-6">
+          <div class="relative bg-white rounded-3xl p-6 card-shadow" tabindex="0">
             <h3 class="font-display font-semibold text-lg text-ink mb-5">AI Product</h3>
             <div class="flex flex-wrap gap-2">
               <span class="bg-sunshine/60 text-ink/80 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">LLM Evaluation</span>
@@ -1015,7 +1071,7 @@
               <span class="bg-sunshine/60 text-ink/80 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">LLM Integration</span>
             </div>
           </div>
-          <div class="bg-white rounded-3xl p-6 card-shadow card-hover">
+          <div class="relative bg-white rounded-3xl p-6 card-shadow" tabindex="0">
             <h3 class="font-display font-semibold text-lg text-ink mb-5">Product Management</h3>
             <div class="flex flex-wrap gap-2">
               <span class="bg-coral/20 text-ink/80 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">User Research</span>
@@ -1028,7 +1084,7 @@
               <span class="bg-coral/20 text-ink/80 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">Go-to-Market</span>
             </div>
           </div>
-          <div class="bg-white rounded-3xl p-6 card-shadow card-hover">
+          <div class="relative bg-white rounded-3xl p-6 card-shadow" tabindex="0">
             <h3 class="font-display font-semibold text-lg text-ink mb-5">Engineering</h3>
             <div class="flex flex-wrap gap-2">
               <span class="bg-lavender text-ink/80 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">Python</span>
@@ -1049,7 +1105,7 @@
               <span class="bg-lavender text-ink/80 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">Cloudflare</span>
             </div>
           </div>
-          <div class="bg-white rounded-3xl p-6 card-shadow card-hover">
+          <div class="relative bg-white rounded-3xl p-6 card-shadow" tabindex="0">
             <h3 class="font-display font-semibold text-lg text-ink mb-5">Customer &amp; Delivery</h3>
             <div class="flex flex-wrap gap-2">
               <span class="bg-mint text-ink/80 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">Post-Launch Support</span>
@@ -1296,8 +1352,8 @@
       if (aboutIntro) {
         const intro = config.about_intro || defaultConfig.about_intro;
         aboutIntro.innerHTML = intro
-          .replace('hands-on AI product builder', '<span class="bg-coral/15 px-2 py-0.5 rounded font-medium text-coral">hands-on AI product builder</span>')
-          .replace('intersection of technology, strategy, and execution', '<span class="bg-coral/15 px-2 py-0.5 rounded font-medium">intersection of technology, strategy, and execution</span>');
+          .replace('hands-on AI product builder', '<span class="hl font-medium">hands-on AI product builder</span>')
+          .replace('intersection of technology, strategy, and execution', '<span class="hl font-medium">intersection of technology, strategy, and execution</span>');
       }
 
       const contactEmailLink = document.getElementById('contact-email-link');
@@ -1399,9 +1455,63 @@
       anchor.addEventListener('click', function(e) {
         e.preventDefault();
         const target = document.querySelector(this.getAttribute('href'));
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (target) target.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
       });
     });
+
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Nav: which section are we in. Unlisted parts belong to the link above them (hood to About, FAQ to Skills).
+    const navList = document.querySelector('.nav-links');
+    const navPill = navList.querySelector('.nav-pill');
+    const navLinks = [...navList.querySelectorAll('.nav-link')];
+    let current;
+    function markSection(force) {
+      let link = null;
+      navLinks.forEach(a => { if (document.querySelector(a.getAttribute('href')).getBoundingClientRect().top <= innerHeight * 0.4) link = a; });
+      if (link === current && force !== true) return;
+      current = link;
+      navLinks.forEach(a => a === link ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+      navPill.style.width = `${navList.scrollWidth}px`;
+      navPill.style.opacity = link ? '1' : '0';
+      if (link) navPill.style.clipPath = `inset(0 ${navList.scrollWidth - link.offsetLeft - link.offsetWidth}px 0 ${link.offsetLeft}px round 999px)`;
+      navList.scrollTo({ left: link ? link.offsetLeft - (navList.clientWidth - link.offsetWidth) / 2 : 0, behavior: still ? 'auto' : 'smooth' });
+    }
+    let queued = false;
+    addEventListener('scroll', () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; markSection(); }); }, { passive: true });
+    addEventListener('resize', () => markSection(true));
+    document.fonts.ready.then(() => markSection(true));
+    markSection(true);
+
+    // Pause or play each project clip
+    document.querySelectorAll('.clip-btn').forEach(btn => btn.addEventListener('click', () => {
+      const paused = btn.getAttribute('aria-pressed') !== 'true';
+      btn.setAttribute('aria-pressed', paused);
+      btn.setAttribute('aria-label', btn.getAttribute('aria-label').replace(/^(Pause|Play)/, paused ? 'Play' : 'Pause'));
+      btn.parentElement.querySelector('img').src = paused ? btn.dataset.still : btn.dataset.clip;
+    }));
+
+    // One-shot highlighter and count-up. The HTML already holds the finished state.
+    if (!still && 'IntersectionObserver' in window) {
+      document.getElementById('about').classList.add('hl-wait');
+      const seen = new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target }) => {
+        if (!isIntersecting) return;
+        seen.unobserve(target);
+        if (target.matches('.hl')) return target.classList.add('in');
+        const [, end, tail] = target.textContent.match(/^(\d+)(.*)$/);
+        target.style.minWidth = `${target.offsetWidth}px`;
+        target.style.display = 'inline-block';
+        let start;
+        requestAnimationFrame(function tick(now) {
+          start ??= now;
+          const t = Math.min((now - start) / 900, 1);
+          target.textContent = Math.round(end * (1 - (1 - t) ** 3)) + tail;
+          if (t < 1) requestAnimationFrame(tick);
+        });
+      }), { rootMargin: '0px 0px -18% 0px' });
+      document.querySelectorAll('#about .hl, [data-count]').forEach(el => seen.observe(el));
+    }
 
     // Subtle scroll-triggered fade-up for cards
     if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
