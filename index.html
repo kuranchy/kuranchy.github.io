@@ -286,16 +286,23 @@
     .hood-papad { width: min(100%, 500px); height: auto; margin: 0 auto; overflow: visible; }
     .hood-l { transform: translate(-62px, 0) rotate(-12deg); transform-origin: 200px 200px; }
     .hood-r { transform: translate(62px, 14px) rotate(13deg); transform-origin: 200px 200px; }
-    .kinetic { overflow: hidden; padding: 2.5rem 0; }
+    .kinetic { overflow: clip; padding: 2.5rem 0; }
     .kinetic p { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(3rem, 11vw, 9rem); line-height: 1.1; white-space: nowrap; color: #2C2325; }
     .kinetic em { font-style: normal; color: #3A62DB; }
+    .kinetic .k-poster { display: none; }
+    @media (max-width: 767px) {
+      .kinetic .k-run { display: none; }
+      .kinetic .k-poster { display: block; padding: 0 1.25rem; font-size: 12.4vw; line-height: 1.04; letter-spacing: -0.02em; }
+      .kinetic .k-poster span { display: block; }
+      .kinetic .k-poster span:nth-child(even) { text-align: right; }
+    }
     .faq details { background: #fff; border-radius: 16px; box-shadow: 4px 4px 0 oklch(25% 0.02 10 / 0.08); }
     .faq summary { cursor: pointer; padding: 1rem 1.25rem; font-weight: 600; }
     .faq summary:focus-visible { outline: 3px solid #3A62DB; outline-offset: 3px; }
     .faq details[open] summary { color: #3A62DB; }
     .faq:has(details[open]) details:not([open]) { box-shadow: none; }
 
-    .finale { container-type: inline-size; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem; background: #2C2325; color: #FDF9F2; padding: 5rem 1.25rem 1.5rem; overflow: hidden; }
+    .finale { container-type: inline-size; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem; background: #2C2325; color: #FDF9F2; padding: 5rem 1.25rem 1.5rem; overflow: clip; }
     .finale a:focus-visible { outline: 3px solid #FFC95C; outline-offset: 3px; }
     .tape { position: relative; background: #FDF9F2; padding: 14px 14px 18px; border-radius: 10px; transform: rotate(-2deg); box-shadow: 10px 10px 0 oklch(0% 0 0 / 0.35); transition: transform 0.25s ease-out; }
     .tape:hover { transform: rotate(0deg); }
@@ -324,7 +331,9 @@
         .eaten { display: block; position: fixed; top: 0; left: 0; width: 100%; height: 9px; z-index: 60; background: #FFC95C; border-bottom: 2px solid #D99A35; pointer-events: none;
           clip-path: polygon(10px 0, 100% 0, 100% 100%, 12px 100%, 4px 78%, 11px 56%, 1px 34%, 9px 18%);
           animation: eat linear both; animation-timeline: scroll(root); }
-        .kinetic p { animation: slide linear both; animation-timeline: view(); }
+        .kinetic .k-run { animation: slide linear both; animation-timeline: view(); }
+        .kinetic .k-poster span { --from: -18%; animation: k-in linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+        .kinetic .k-poster span:nth-child(even) { --from: 18%; }
         .mega .l { animation: mega-part linear both; animation-timeline: view(); animation-range: entry 30% entry 100%; }
         .mega .r { animation: mega-part linear both; animation-timeline: view(); animation-range: entry 30% entry 100%; }
         .finale:has(.mega:hover) .mega span { animation: none; }
@@ -346,6 +355,7 @@
       }
     }
     @keyframes eat { to { transform: translateX(100%); } }
+    @keyframes k-in { from { transform: translateX(var(--from)); } }
     @keyframes slide { from { transform: translateX(8%); } to { transform: translateX(-55%); } }
     @keyframes deck { to { scale: calc(1 - (4 - var(--i)) * 0.025); } }
     @keyframes split-l { from { transform: none; } }
@@ -480,20 +490,20 @@
         <div class="mt-16 pt-10 border-t border-ink/8">
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-3xl">
             <div class="text-center sm:text-left">
-              <div class="metric-number text-coral">2</div>
-              <div class="font-body text-xs text-ink/50 mt-1 font-medium tracking-wide uppercase">PM Internships</div>
+              <div class="metric-number text-coral">3</div>
+              <div class="font-body text-xs text-ink/50 mt-1 font-medium tracking-wide uppercase">Internships</div>
             </div>
             <div class="text-center sm:text-left">
-              <div class="metric-number text-ink">5+</div>
-              <div class="font-body text-xs text-ink/50 mt-1 font-medium tracking-wide uppercase">Cross-func. team led</div>
+              <div class="metric-number text-ink">7</div>
+              <div class="font-body text-xs text-ink/50 mt-1 font-medium tracking-wide uppercase">Member team led</div>
             </div>
             <div class="text-center sm:text-left">
-              <div class="metric-number text-ink">3500+</div>
-              <div class="font-body text-xs text-ink/50 mt-1 font-medium tracking-wide uppercase">Users impacted</div>
+              <div class="metric-number text-ink">10+</div>
+              <div class="font-body text-xs text-ink/50 mt-1 font-medium tracking-wide uppercase">Interns coordinated</div>
             </div>
             <div class="text-center sm:text-left">
-              <div class="metric-number text-ink">Agile</div>
-              <div class="font-body text-xs text-ink/50 mt-1 font-medium tracking-wide uppercase">Scrum · Sprints · PRDs</div>
+              <div class="metric-number text-ink">Top 8</div>
+              <div class="font-body text-xs text-ink/50 mt-1 font-medium tracking-wide uppercase">Adobe University Hackathon</div>
             </div>
           </div>
         </div>
@@ -598,105 +608,110 @@
           <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink">Product Stories</h2>
         </div>
         <p class="font-body text-sm sm:text-base text-ink/55 mb-12 max-w-2xl leading-relaxed">
-          Product internships where I translated research into decisions, coordinated cross-functional execution, and brought clarity to chaos.
+          Product internships where I translated research into decisions, coordinated cross-functional execution, and brought clarity to chaos. All of it fairly normal.
         </p>
 
         <div class="space-y-7">
 
-          <!-- Journey 1: Skillify Me -->
-          <div class="experience-card bg-white rounded-3xl p-6 sm:p-8 card-shadow relative overflow-hidden" id="exp-1">
-            <div class="absolute top-0 right-0 w-28 h-28 bg-coral/8 rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
+          <div class="experience-card bg-white rounded-3xl p-6 sm:p-8 card-shadow relative" id="exp-1">
             <div class="experience-header mb-5" onclick="toggleExperience(event)">
               <span class="toggle-icon">▼</span>
               <div class="flex-1 min-w-0">
                 <div class="flex flex-wrap items-center gap-3">
-                  <span class="bg-coral/15 text-coral px-3 py-1 rounded-full font-body text-xs font-semibold">Oct – Dec 2025</span>
-                  <div class="flex items-center gap-2.5">
-                    <img src="https://res.cloudinary.com/djs8jpcpm/image/upload/v1771353171/Skillify_Logo_dtjkvm.jpg" alt="SkillifyMe" loading="lazy" class="company-logo" onerror="this.style.display='none';">
-                    <a href="https://www.skillifyme.co.in/" target="_blank" rel="noopener noreferrer" class="font-display font-bold text-lg sm:text-xl text-ink hover:text-coral transition-colors duration-200">SkillifyMe</a>
-                  </div>
-                  <span class="font-body text-ink/40 text-xs">Remote</span>
+                  <span class="bg-coral/15 text-coral px-3 py-1 rounded-full font-body text-xs font-semibold">Oct 2025 – Present</span>
+                  <div class="flex items-center gap-2.5"><img src="https://res.cloudinary.com/djs8jpcpm/image/upload/v1771353235/INditronix_logo_hgxat5.jpg" alt="Inditronix AI Labs" loading="lazy" class="company-logo" onerror="this.style.display='none';"><a href="https://inditronixailabs.com/" target="_blank" rel="noopener noreferrer" class="font-display font-bold text-lg sm:text-xl text-ink hover:text-coral transition-colors duration-200">Inditronix AI Labs</a></div>
+                  <span class="font-body text-ink/60 text-xs">On-site, IC IIT Patna</span>
                 </div>
               </div>
             </div>
-            <span class="inline-block font-body text-xs text-ink/50 font-medium mb-5 bg-ink/5 px-3 py-1 rounded-full">Product Intern</span>
+            <span class="inline-block font-body text-xs text-ink/70 font-medium mb-5 bg-ink/5 px-3 py-1 rounded-full">Product Intern</span>
             <div class="experience-details">
-              <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="grid md:grid-cols-3 gap-4">
                 <div class="bg-canvas p-4 sm:p-5 rounded-2xl border border-ink/5">
-                  <span class="font-body text-xs font-bold text-coral tracking-wider uppercase">Problem</span>
-                  <p class="font-body text-sm text-ink/65 mt-2.5 leading-relaxed">The team lacked clear user segmentation and a structured product direction. Cross-functional misalignment across design, tech, and growth slowed feature prioritization and GTM execution.</p>
+                  <h4 class="font-body text-xs font-bold text-coral tracking-wider uppercase">What I did</h4>
+                  <p class="font-body text-sm text-ink/70 mt-2.5 leading-relaxed">Defined workflows and user journeys for an AI HealthTech product. Wrote 15+ user stories and supported the PRDs.</p>
                 </div>
                 <div class="bg-canvas p-4 sm:p-5 rounded-2xl border border-ink/5">
-                  <span class="font-body text-xs font-bold text-green-600 tracking-wider uppercase">Action</span>
-                  <p class="font-body text-sm text-ink/65 mt-2.5 leading-relaxed">Coordinated a 10+ member cross-functional team and conducted user research through surveys and discussions. Built user personas, mapped journeys, and translated insights into prioritized features and roadmap inputs.</p>
+                  <h4 class="font-body text-xs font-bold text-green-700 tracking-wider uppercase">What came of it</h4>
+                  <p class="font-body text-sm text-ink/70 mt-2.5 leading-relaxed">Built one centralized task tracker, adopted across 4 teams.</p>
                 </div>
                 <div class="bg-canvas p-4 sm:p-5 rounded-2xl border border-ink/5">
-                  <span class="font-body text-xs font-bold text-blue-600 tracking-wider uppercase">Outcome</span>
-                  <p class="font-body text-sm text-ink/65 mt-2.5 leading-relaxed">Improved alignment across teams on target users and product direction. Helped establish research-backed feature priorities and streamlined GTM preparation, enabling more focused execution.</p>
-                </div>
-                <div class="bg-canvas p-4 sm:p-5 rounded-2xl border border-ink/5">
-                  <span class="font-body text-xs font-bold text-ink/60 tracking-wider uppercase">Stack</span>
+                  <h4 class="font-body text-xs font-bold text-ink/70 tracking-wider uppercase">Toolkit</h4>
                   <div class="flex flex-wrap gap-1.5 mt-2.5">
-                    <span class="bg-white px-2 py-1 rounded-md text-xs font-body text-ink/55 border border-ink/8">Surveys</span>
-                    <span class="bg-white px-2 py-1 rounded-md text-xs font-body text-ink/55 border border-ink/8">Personas</span>
-                    <span class="bg-white px-2 py-1 rounded-md text-xs font-body text-ink/55 border border-ink/8">User Research</span>
-                    <span class="bg-white px-2 py-1 rounded-md text-xs font-body text-ink/55 border border-ink/8">GTM</span>
-                    <span class="bg-white px-2 py-1 rounded-md text-xs font-body text-ink/55 border border-ink/8">Notion</span>
-                    <span class="bg-white px-2 py-1 rounded-md text-xs font-body text-ink/55 border border-ink/8">Miro</span>
-                    <span class="bg-white px-2 py-1 rounded-md text-xs font-body text-ink/55 border border-ink/8">Figma</span>
-                    <span class="bg-white px-2 py-1 rounded-md text-xs font-body text-ink/55 border border-ink/8">Jira</span>
-                  </div>
+                    <span class="bg-white px-2 py-1 rounded-md text-xs font-body text-ink/70 border border-ink/8">Notion</span>
+                    <span class="bg-white px-2 py-1 rounded-md text-xs font-body text-ink/70 border border-ink/8">Miro</span>
+                    <span class="bg-white px-2 py-1 rounded-md text-xs font-body text-ink/70 border border-ink/8">Forms</span>
+                    <span class="bg-white px-2 py-1 rounded-md text-xs font-body text-ink/70 border border-ink/8">User Stories</span>
+                    <span class="bg-white px-2 py-1 rounded-md text-xs font-body text-ink/70 border border-ink/8">PRDs</span></div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Journey 2: Inditronix AI Labs -->
           <div class="experience-card bg-white rounded-3xl p-6 sm:p-8 card-shadow relative" id="exp-2" style="transform: rotate(0.25deg);">
             <div class="experience-header mb-5" onclick="toggleExperience(event)">
               <span class="toggle-icon">▼</span>
               <div class="flex-1 min-w-0">
                 <div class="flex flex-wrap items-center gap-3">
-                  <span class="bg-ink/8 text-ink/70 px-3 py-1 rounded-full font-body text-xs font-semibold">Oct 2025 – Present</span>
-                  <div class="flex items-center gap-2.5">
-                    <img src="https://res.cloudinary.com/djs8jpcpm/image/upload/v1771353235/INditronix_logo_hgxat5.jpg" alt="Inditronix AI Labs" loading="lazy" class="company-logo" onerror="this.style.display='none';">
-                    <a href="https://inditronixailabs.com/" target="_blank" rel="noopener noreferrer" class="font-display font-bold text-lg sm:text-xl text-ink hover:text-coral transition-colors duration-200">Inditronix AI Labs</a>
-                  </div>
-                  <span class="font-body text-ink/40 text-xs">IIT Patna</span>
+                  <span class="bg-coral/15 text-coral px-3 py-1 rounded-full font-body text-xs font-semibold">May – Jul 2026</span>
+                  <div class="flex items-center gap-2.5"><span class="font-display font-bold text-lg sm:text-xl text-ink">Shiksha Classes</span></div>
+                  <span class="font-body text-ink/60 text-xs">Bhandara, Maharashtra</span>
                 </div>
               </div>
             </div>
-            <span class="inline-block font-body text-xs text-ink/50 font-medium mb-5 bg-ink/5 px-3 py-1 rounded-full">Product Intern</span>
+            <span class="inline-block font-body text-xs text-ink/70 font-medium mb-5 bg-ink/5 px-3 py-1 rounded-full">Product &amp; Software Development Intern</span>
             <div class="experience-details">
-              <div class="mb-5 bg-sky/20 p-4 rounded-xl border border-sky/30">
-                <span class="font-body text-xs font-bold text-blue-600 tracking-wider uppercase">Product Scope</span>
-                <p class="font-body text-sm text-ink/65 mt-2 leading-relaxed">AI-driven tele-health platform integrating hardware and software to enable portable remote consultation, requiring structured workflows and execution alignment.</p>
-              </div>
-              <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="grid md:grid-cols-3 gap-4">
                 <div class="bg-canvas p-4 sm:p-5 rounded-2xl border border-ink/5">
-                  <span class="font-body text-xs font-bold text-coral tracking-wider uppercase">Problem</span>
-                  <p class="font-body text-sm text-ink/65 mt-2.5 leading-relaxed">Execution lacked structured workflows and a centralized requirements system. Misalignment between product and engineering slowed sprint planning and feedback flow.</p>
+                  <h4 class="font-body text-xs font-bold text-coral tracking-wider uppercase">What I did</h4>
+                  <p class="font-body text-sm text-ink/70 mt-2.5 leading-relaxed">Launched the institute website, admin panel and lead-tracking CRM, with 1 month of post-launch support. Managed a marketing budget of about Rs. 6 lakh.</p>
                 </div>
                 <div class="bg-canvas p-4 sm:p-5 rounded-2xl border border-ink/5">
-                  <span class="font-body text-xs font-bold text-green-600 tracking-wider uppercase">Action</span>
-                  <p class="font-body text-sm text-ink/65 mt-2.5 leading-relaxed">Defined product workflows, feature requirements, and user stories. Built a centralized product execution system. Worked closely with engineering in agile sprint cycles using GenAI for documentation acceleration.</p>
+                  <h4 class="font-body text-xs font-bold text-green-700 tracking-wider uppercase">What came of it</h4>
+                  <p class="font-body text-sm text-ink/70 mt-2.5 leading-relaxed">Built a verified Gemini question pipeline for a book printed for 10 schools.</p>
                 </div>
                 <div class="bg-canvas p-4 sm:p-5 rounded-2xl border border-ink/5">
-                  <span class="font-body text-xs font-bold text-blue-600 tracking-wider uppercase">Outcome</span>
-                  <p class="font-body text-sm text-ink/65 mt-2.5 leading-relaxed">Improved operational clarity across product and engineering. Enabled smoother sprint execution and more structured requirement tracking. Strengthened alignment between product decisions and dev timelines.</p>
-                </div>
-                <div class="bg-canvas p-4 sm:p-5 rounded-2xl border border-ink/5">
-                  <span class="font-body text-xs font-bold text-ink/60 tracking-wider uppercase">Stack</span>
+                  <h4 class="font-body text-xs font-bold text-ink/70 tracking-wider uppercase">Toolkit</h4>
                   <div class="flex flex-wrap gap-1.5 mt-2.5">
-                    <span class="bg-white px-2 py-1 rounded-md text-xs font-body text-ink/55 border border-ink/8">Notion</span>
-                    <span class="bg-white px-2 py-1 rounded-md text-xs font-body text-ink/55 border border-ink/8">Jira</span>
-                    <span class="bg-white px-2 py-1 rounded-md text-xs font-body text-ink/55 border border-ink/8">Agile</span>
-                    <span class="bg-white px-2 py-1 rounded-md text-xs font-body text-ink/55 border border-ink/8">Claude</span>
-                    <span class="bg-white px-2 py-1 rounded-md text-xs font-body text-ink/55 border border-ink/8">Gemini</span>
-                    <span class="bg-white px-2 py-1 rounded-md text-xs font-body text-ink/55 border border-ink/8">ChatGPT</span>
-                    <span class="bg-white px-2 py-1 rounded-md text-xs font-body text-ink/55 border border-ink/8">Miro</span>
-                    <span class="bg-white px-2 py-1 rounded-md text-xs font-body text-ink/55 border border-ink/8">Figma</span>
-                  </div>
+                    <span class="bg-white px-2 py-1 rounded-md text-xs font-body text-ink/70 border border-ink/8">Website</span>
+                    <span class="bg-white px-2 py-1 rounded-md text-xs font-body text-ink/70 border border-ink/8">Admin Panel</span>
+                    <span class="bg-white px-2 py-1 rounded-md text-xs font-body text-ink/70 border border-ink/8">CRM</span>
+                    <span class="bg-white px-2 py-1 rounded-md text-xs font-body text-ink/70 border border-ink/8">Gemini</span>
+                    <span class="bg-white px-2 py-1 rounded-md text-xs font-body text-ink/70 border border-ink/8">Budgeting</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="experience-card bg-white rounded-3xl p-6 sm:p-8 card-shadow relative" id="exp-3">
+            <div class="experience-header mb-5" onclick="toggleExperience(event)">
+              <span class="toggle-icon">▼</span>
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-3">
+                  <span class="bg-coral/15 text-coral px-3 py-1 rounded-full font-body text-xs font-semibold">Oct – Dec 2025</span>
+                  <div class="flex items-center gap-2.5"><img src="https://res.cloudinary.com/djs8jpcpm/image/upload/v1771353171/Skillify_Logo_dtjkvm.jpg" alt="SkillifyMe" loading="lazy" class="company-logo" onerror="this.style.display='none';"><a href="https://www.skillifyme.co.in/" target="_blank" rel="noopener noreferrer" class="font-display font-bold text-lg sm:text-xl text-ink hover:text-coral transition-colors duration-200">SkillifyMe</a></div>
+                  <span class="font-body text-ink/60 text-xs">Remote</span>
+                </div>
+              </div>
+            </div>
+            <span class="inline-block font-body text-xs text-ink/70 font-medium mb-5 bg-ink/5 px-3 py-1 rounded-full">Product Brand Intern</span>
+            <div class="experience-details">
+              <div class="grid md:grid-cols-3 gap-4">
+                <div class="bg-canvas p-4 sm:p-5 rounded-2xl border border-ink/5">
+                  <h4 class="font-body text-xs font-bold text-coral tracking-wider uppercase">What I did</h4>
+                  <p class="font-body text-sm text-ink/70 mt-2.5 leading-relaxed">Analyzed 100+ users, defined 4 personas and prioritized 5+ features. Coordinated 10+ interns across product, tech and marketing teams.</p>
+                </div>
+                <div class="bg-canvas p-4 sm:p-5 rounded-2xl border border-ink/5">
+                  <h4 class="font-body text-xs font-bold text-green-700 tracking-wider uppercase">What came of it</h4>
+                  <p class="font-body text-sm text-ink/70 mt-2.5 leading-relaxed">Drove go-to-market to 200+ students.</p>
+                </div>
+                <div class="bg-canvas p-4 sm:p-5 rounded-2xl border border-ink/5">
+                  <h4 class="font-body text-xs font-bold text-ink/70 tracking-wider uppercase">Toolkit</h4>
+                  <div class="flex flex-wrap gap-1.5 mt-2.5">
+                    <span class="bg-white px-2 py-1 rounded-md text-xs font-body text-ink/70 border border-ink/8">User Research</span>
+                    <span class="bg-white px-2 py-1 rounded-md text-xs font-body text-ink/70 border border-ink/8">Personas</span>
+                    <span class="bg-white px-2 py-1 rounded-md text-xs font-body text-ink/70 border border-ink/8">Prioritization</span>
+                    <span class="bg-white px-2 py-1 rounded-md text-xs font-body text-ink/70 border border-ink/8">GTM</span></div>
                 </div>
               </div>
             </div>
@@ -725,7 +740,7 @@
             <div class="lg:w-3/5 overflow-hidden"><img src="assets/plux.jpg" alt="Plux Today screen showing the next study task" loading="lazy" width="1200" height="750" class="project-img block w-full h-auto"></div>
             <div class="lg:w-2/5 p-6 lg:p-8 flex flex-col">
               <h3 class="font-display text-2xl sm:text-3xl font-bold text-ink mb-2">Plux</h3>
-              <p class="font-body text-sm text-ink/70 mb-4 leading-relaxed">AI learning buddy. I was Tech PM for it at Inter IIT Tech Meet 15.0.</p>
+              <p class="font-body text-sm text-ink/70 mb-4 leading-relaxed">AI tutor that plans a student's degree. As Tech PM in a 6-member team at Inter IIT Tech Meet 15.0, I owned evals and the knowledge base. Evaluated 88 live chat turns at $0.005 and 3.7 seconds each; 20 hostile prompts, no data leaks.</p>
               <div class="flex flex-wrap gap-2 mb-4">
                   <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">Python</span>
                   <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">FastAPI</span>
@@ -742,7 +757,7 @@
             <div class="lg:w-3/5 overflow-hidden"><img src="assets/briefready.jpg" alt="BriefReady home page with a sample client message and what is missing from it" loading="lazy" width="1200" height="750" class="project-img block w-full h-auto"></div>
             <div class="lg:w-2/5 p-6 lg:p-8 flex flex-col">
               <h3 class="font-display text-2xl sm:text-3xl font-bold text-ink mb-2">BriefReady</h3>
-              <p class="font-body text-sm text-ink/70 mb-4 leading-relaxed">AI client-brief builder that uses the Gemini API.</p>
+              <p class="font-body text-sm text-ink/70 mb-4 leading-relaxed">Turns vague client messages into a project brief, a short reply and a deliverables checklist. Cut points wrongly marked as confirmed from 102 to 8 (of 276) against a plain Gemini prompt on a 40-message synthetic test.</p>
               <div class="flex flex-wrap gap-2 mb-4">
                   <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">Gemini API</span>
                   <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">TypeScript</span>
@@ -760,7 +775,7 @@
             <div class="lg:w-3/5 overflow-hidden"><img src="assets/halfread.jpg" alt="halfread demo asking why an AI might say not found" loading="lazy" width="1200" height="750" class="project-img block w-full h-auto"></div>
             <div class="lg:w-2/5 p-6 lg:p-8 flex flex-col">
               <h3 class="font-display text-2xl sm:text-3xl font-bold text-ink mb-2">halfread</h3>
-              <p class="font-body text-sm text-ink/70 mb-4 leading-relaxed">Open-source testing tool for AI document readers.</p>
+              <p class="font-body text-sm text-ink/70 mb-4 leading-relaxed">Found an open-source AI document reader silently dropping text in 228 of 510 contracts. Built a fix that cut that to 0 and opened a pull request to the original project.</p>
               <div class="flex flex-wrap gap-2 mb-4">
                   <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">Python</span>
                   <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">GitHub Actions</span>
@@ -777,7 +792,7 @@
             <div class="lg:w-3/5 overflow-hidden"><img src="assets/vesta.jpg" alt="Vesta crash testing results table" loading="lazy" width="1200" height="750" class="project-img block w-full h-auto"></div>
             <div class="lg:w-2/5 p-6 lg:p-8 flex flex-col">
               <h3 class="font-display text-2xl sm:text-3xl font-bold text-ink mb-2">Vesta</h3>
-              <p class="font-body text-sm text-ink/70 mb-4 leading-relaxed">Crash-safe state store for AI agents.</p>
+              <p class="font-body text-sm text-ink/70 mb-4 leading-relaxed">Crash-safe state store for AI agents. Lost 0 of 800 confirmed writes across 20 simulated power-loss runs.</p>
               <div class="flex flex-wrap gap-2 mb-4">
                   <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">C++23</span>
                   <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">Write-Ahead Log</span>
@@ -794,7 +809,7 @@
             <div class="lg:w-3/5 overflow-hidden"><img src="assets/nexus-loop.jpg" alt="Nexus Loop issues dashboard with fixes awaiting a decision" loading="lazy" width="1200" height="750" class="project-img block w-full h-auto"></div>
             <div class="lg:w-2/5 p-6 lg:p-8 flex flex-col">
               <h3 class="font-display text-2xl sm:text-3xl font-bold text-ink mb-2">Nexus Loop</h3>
-              <p class="font-body text-sm text-ink/70 mb-4 leading-relaxed">AI-agent improvement loop. I was team lead for it at Yellow.ai TechQuest.</p>
+              <p class="font-body text-sm text-ink/70 mb-4 leading-relaxed">Led a 7-member team at Yellow.ai TechQuest and delivered in 6 days. It finds regressions across 80K AI-agent conversations, diagnoses the root cause, and tests fixes before a human approves them.</p>
               <div class="flex flex-wrap gap-2 mb-4">
                   <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">FastAPI</span>
                   <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">DuckDB</span>
@@ -804,6 +819,19 @@
                   <a href="https://github.com/kuranchy/Yellow.AI" target="_blank" rel="noopener noreferrer" aria-label="Nexus Loop: GitHub" class="text-coral font-body text-sm font-medium hover:underline">GitHub →</a>
               </div>
             </div>
+          </div>
+        </div>
+
+        <div class="project-card bite bg-ink text-white rounded-3xl p-6 sm:p-10 mb-8 flex flex-col md:flex-row md:items-center gap-6 md:gap-12">
+          <div class="flex-shrink-0">
+            <div class="font-display font-extrabold text-sunshine text-6xl lg:text-7xl leading-none">Top 8</div>
+            <div class="font-body text-sm text-white/80 mt-3">teams, from 301,053 participants</div>
+          </div>
+          <div>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold mb-2">Brand AI Readiness Audit</h3>
+            <p class="font-body text-sm text-white/85 mb-4 leading-relaxed">Adobe University Hackathon finalist. A 7-agent pipeline that diagnoses why AI assistants misquote a brand. It flagged 20 blocked AI crawlers on a real site.</p>
+            <div class="flex flex-wrap gap-2 mb-4"><span class="bg-white/15 px-3 py-1 rounded-full text-xs font-body font-medium">Python</span><span class="bg-white/15 px-3 py-1 rounded-full text-xs font-body font-medium">Multi-Agent</span><span class="bg-white/15 px-3 py-1 rounded-full text-xs font-body font-medium">LLM</span></div>
+            <a href="https://www.linkedin.com/posts/aditya-kuranjekar-ba572130b_adobeuniversityhackathon-agentskills-productmanagement-activity-7510267673310601216-MBcZ" target="_blank" rel="noopener noreferrer" aria-label="Brand AI Readiness Audit: LinkedIn post" class="text-sunshine font-body text-sm font-medium hover:underline">LinkedIn post →</a>
           </div>
         </div>
 
@@ -861,7 +889,7 @@
       </div>
     </section>
 
-    <div class="kinetic bg-sky/60" aria-hidden="true"><p>normal things, <em>shipped</em> normally. normal things, <em>shipped</em> normally.</p></div>
+    <div class="kinetic bg-sky/60" aria-hidden="true"><p class="k-run">normal things, <em>shipped</em> normally. normal things, <em>shipped</em> normally.</p><p class="k-poster"><span>normal</span><span>things,</span><span><em>shipped</em></span><span>normally.</span></p></div>
 
     <section id="leadership" class="py-20 px-5 sm:px-8 relative">
       <div class="max-w-6xl mx-auto">
@@ -874,9 +902,9 @@
         <div class="grid md:grid-cols-2 gap-12">
 
           <!-- Leadership 1: E-Cell -->
-          <div class="relative mt-6">
+          <div class="relative mt-6 min-w-0">
             <div class="bg-white rounded-3xl p-6 sm:p-8 card-shadow card-hover relative">
-              <a href="https://www.instagram.com/ecell_iitpatna/" target="_blank" rel="noopener noreferrer" class="absolute -top-6 -right-4 sm:-right-6 z-20 block hover:scale-105 transition-transform duration-200">
+              <a href="https://www.instagram.com/ecell_iitpatna/" target="_blank" rel="noopener noreferrer" class="absolute -top-6 -right-1 sm:-right-6 z-20 block hover:scale-105 transition-transform duration-200">
                 <img src="assets/E-Cell.jpeg" alt="E-Cell IIT Patna" loading="lazy" class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl card-shadow object-cover" onerror="this.style.background='#e5e7eb'; this.style.borderRadius='16px';">
               </a>
 
@@ -884,25 +912,25 @@
                 <span class="font-body text-xs text-coral font-semibold tracking-wide uppercase">Impact</span>
               </div>
 
-              <p class="font-body text-sm sm:text-base text-ink/65 mb-5 leading-relaxed">Building entrepreneurship culture at IIT Patna. Managing events for 2500+ students. Turning ideas into structured initiatives.</p>
+              <p class="font-body text-sm sm:text-base text-ink/65 mb-5 pr-16 leading-relaxed">Building entrepreneurship culture at IIT Patna, with startups, sponsors and events for 2500+ students.</p>
 
               <div class="bg-sky/25 px-4 py-2.5 rounded-xl mb-5 inline-block border border-sky/30" style="transform: rotate(0.8deg);">
-                <span class="font-body text-xs sm:text-sm text-ink/70 font-medium">E-Cell IIT Patna – Manager Events</span>
+                <span class="font-body text-xs sm:text-sm text-ink/70 font-medium">E-Cell IIT Patna – Startup Relations Head · Mar 2026 – Present</span>
               </div>
 
               <div class="bg-mint p-4 rounded-2xl mb-6">
                 <span class="font-body text-xs font-bold text-green-700 mb-2 block tracking-wider uppercase">What I Did</span>
-                <p class="font-body text-sm text-ink/65 leading-relaxed">Led entrepreneurship initiatives. Managed stakeholders. Executed timelines and coordinated cross-functional teams. Treated every event as a product launch with clear outcomes.</p>
+                <p class="font-body text-sm text-ink/65 leading-relaxed">Brought in sponsorships of about Rs. 2 lakh and built relations with startups. Treated every event as a product launch with clear outcomes.</p>
               </div>
 
-              <div class="flex items-center gap-3">
+              <div class="flex flex-wrap items-center gap-3">
                 <div class="bg-sunshine px-5 py-4 rounded-2xl text-center" style="transform: rotate(-1.5deg);">
                   <span class="metric-number text-ink block">2500+</span>
                   <span class="font-body text-xs text-ink/55 mt-1 block font-medium">Students Reached</span>
                 </div>
                 <div class="bg-lavender px-5 py-4 rounded-2xl text-center" style="transform: rotate(2deg);">
-                  <span class="metric-number text-ink block">10+</span>
-                  <span class="font-body text-xs text-ink/55 mt-1 block font-medium">Events Managed</span>
+                  <span class="metric-number text-ink block">₹2L</span>
+                  <span class="font-body text-xs text-ink/55 mt-1 block font-medium">Sponsorships (approx.)</span>
                 </div>
               </div>
             </div>
@@ -910,9 +938,9 @@
           </div>
 
           <!-- Leadership 2: Mindset Mela -->
-          <div class="relative mt-6">
+          <div class="relative mt-6 min-w-0">
             <div class="bg-white rounded-3xl p-6 sm:p-8 card-shadow card-hover relative">
-              <a href="https://www.instagram.com/reel/DMM0HTxKxfC/?utm_source=ig_web_copy_link" target="_blank" rel="noopener noreferrer" class="absolute -top-6 -right-4 sm:-right-6 z-20 block hover:scale-105 transition-transform duration-200">
+              <a href="https://www.instagram.com/reel/DMM0HTxKxfC/?utm_source=ig_web_copy_link" target="_blank" rel="noopener noreferrer" class="absolute -top-6 -right-1 sm:-right-6 z-20 block hover:scale-105 transition-transform duration-200">
                 <img src="assets/MindsetMela.jpeg" alt="Mindset Mela 2025" loading="lazy" class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl card-shadow object-cover" onerror="this.style.background='#e5e7eb'; this.style.borderRadius='16px';">
               </a>
 
@@ -920,7 +948,7 @@
                 <span class="font-body text-xs text-coral font-semibold tracking-wide uppercase">Initiative</span>
               </div>
 
-              <p class="font-body text-sm sm:text-base text-ink/65 mb-5 leading-relaxed">Architected and executed a large-scale youth event from vision to reality. Managed VIPs, logistics, and a 5+ hour program for 1000+ attendees.</p>
+              <p class="font-body text-sm sm:text-base text-ink/65 mb-5 pr-16 leading-relaxed">Architected and executed a large-scale youth event from vision to reality. Managed VIPs, logistics, and a 5+ hour program for 1000+ attendees.</p>
 
               <div class="bg-peach/35 px-4 py-2.5 rounded-xl mb-5 inline-block border border-peach/50" style="transform: rotate(-0.8deg);">
                 <span class="font-body text-xs sm:text-sm text-ink/70 font-medium">Mindset Mela 2025 – Lead Organizer</span>
@@ -931,7 +959,7 @@
                 <p class="font-body text-sm text-ink/65 leading-relaxed">Built event vision and structured agenda. Designed 5-hour user journey. Managed VIP stakeholders and coordinated all logistics. Applied product thinking to event execution.</p>
               </div>
 
-              <div class="flex items-center gap-3">
+              <div class="flex flex-wrap items-center gap-3">
                 <div class="bg-sunshine px-5 py-4 rounded-2xl text-center" style="transform: rotate(1.5deg);">
                   <span class="metric-number text-ink block">1000+</span>
                   <span class="font-body text-xs text-ink/55 mt-1 block font-medium">Attendees</span>
@@ -942,9 +970,21 @@
                 </div>
               </div>
             </div>
-            <div class="absolute -bottom-3 -right-2 bg-coral text-white px-4 py-1.5 rounded-full font-body text-xs font-semibold" style="transform: rotate(4deg);">Event Lead</div>
+            <div class="absolute -bottom-3 right-1 sm:-right-2 bg-coral text-white px-4 py-1.5 rounded-full font-body text-xs font-semibold" style="transform: rotate(4deg);">Event Lead</div>
           </div>
 
+        </div>
+        <div class="grid sm:grid-cols-2 gap-6 mt-14">
+          <div class="bg-sky/50 rounded-3xl p-6">
+            <span class="font-body text-xs text-ink/70 font-medium">Mar 2026 – Present</span>
+            <h3 class="font-display font-bold text-lg text-ink mt-1">Product Management Coordinator</h3>
+            <p class="font-body text-sm text-ink/75 mt-1">Finance Club. Created a PM case book for club members.</p>
+          </div>
+          <div class="bg-sunshine/40 rounded-3xl p-6">
+            <span class="font-body text-xs text-ink/70 font-medium">2025 – Present</span>
+            <h3 class="font-display font-bold text-lg text-ink mt-1">JEE Mentor</h3>
+            <p class="font-body text-sm text-ink/75 mt-1">Shiksha Classes Bhandara. Mentored 8 JEE aspirants.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -961,50 +1001,61 @@
         </div>
         <div class="h-px bg-ink/8 mb-10 max-w-2xl"></div>
 
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- Product & Strategy -->
+        <div class="grid sm:grid-cols-2 gap-6">
           <div class="bg-white rounded-3xl p-6 card-shadow card-hover">
-            <div class="flex items-center gap-2 mb-5">
-              <span class="text-xl"></span>
-              <h3 class="font-display font-semibold text-lg text-ink">Product &amp; Strategy</h3>
-            </div>
+            <h3 class="font-display font-semibold text-lg text-ink mb-5">Product Management</h3>
             <div class="flex flex-wrap gap-2">
-              <span class="bg-coral/35 text-ink/70 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">Product Vision</span>
-              <span class="bg-coral/35 text-ink/70 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">PRDs</span>
-              <span class="bg-coral/35 text-ink/70 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">User Stories</span>
-              <span class="bg-coral/35 text-ink/70 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">Roadmaps</span>
-              <span class="bg-coral/35 text-ink/70 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">GTM Strategy</span>
-              <span class="bg-coral/35 text-ink/70 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">Prioritization</span>
+              <span class="bg-coral/20 text-ink/80 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">User Research</span>
+              <span class="bg-coral/20 text-ink/80 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">User Personas</span>
+              <span class="bg-coral/20 text-ink/80 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">User Journeys</span>
+              <span class="bg-coral/20 text-ink/80 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">PRDs</span>
+              <span class="bg-coral/20 text-ink/80 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">User Stories</span>
+              <span class="bg-coral/20 text-ink/80 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">Roadmapping</span>
+              <span class="bg-coral/20 text-ink/80 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">Prioritization</span>
             </div>
           </div>
-          <!-- UX & Research -->
           <div class="bg-white rounded-3xl p-6 card-shadow card-hover">
-            <div class="flex items-center gap-2 mb-5">
-              <span class="text-xl"></span>
-              <h3 class="font-display font-semibold text-lg text-ink">UX &amp; Research</h3>
-            </div>
+            <h3 class="font-display font-semibold text-lg text-ink mb-5">AI Product</h3>
             <div class="flex flex-wrap gap-2">
-              <span class="bg-mint text-ink/70 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">User Research</span>
-              <span class="bg-mint text-ink/70 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">Personas</span>
-              <span class="bg-mint text-ink/70 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">Wireframing</span>
-              <span class="bg-mint text-ink/70 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">Workflows</span>
-              <span class="bg-mint text-ink/70 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">Competitive Analysis</span>
-              <span class="bg-mint text-ink/70 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">User Testing</span>
+              <span class="bg-sunshine/60 text-ink/80 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">LLM Evaluation</span>
+              <span class="bg-sunshine/60 text-ink/80 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">Prompt Engineering</span>
+              <span class="bg-sunshine/60 text-ink/80 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">AI Agents</span>
+              <span class="bg-sunshine/60 text-ink/80 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">RAG</span>
+              <span class="bg-sunshine/60 text-ink/80 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">Human-in-the-Loop Design</span>
+              <span class="bg-sunshine/60 text-ink/80 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">AI Safety Testing</span>
+              <span class="bg-sunshine/60 text-ink/80 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">Gemini API</span>
             </div>
           </div>
-          <!-- Tools & Tech -->
-          <div class="bg-white rounded-3xl p-6 card-shadow card-hover sm:col-span-2 lg:col-span-1">
-            <div class="flex items-center gap-2 mb-5">
-              <span class="text-xl"></span>
-              <h3 class="font-display font-semibold text-lg text-ink">Tools &amp; Tech</h3>
-            </div>
+          <div class="bg-white rounded-3xl p-6 card-shadow card-hover">
+            <h3 class="font-display font-semibold text-lg text-ink mb-5">Business &amp; Growth</h3>
             <div class="flex flex-wrap gap-2">
-              <span class="bg-lavender text-ink/70 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">Figma</span>
-              <span class="bg-lavender text-ink/70 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">Notion</span>
-              <span class="bg-lavender text-ink/70 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">Jira</span>
-              <span class="bg-lavender text-ink/70 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">Miro</span>
-              <span class="bg-lavender text-ink/70 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">Excel / Power BI</span>
-              <span class="bg-lavender text-ink/70 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">Python / Java / C</span>
+              <span class="bg-mint text-ink/80 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">Product Lifecycle</span>
+              <span class="bg-mint text-ink/80 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">Market Analysis</span>
+              <span class="bg-mint text-ink/80 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">Go-to-Market (GTM)</span>
+              <span class="bg-mint text-ink/80 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">Budgeting</span>
+              <span class="bg-mint text-ink/80 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">Sponsorships</span>
+              <span class="bg-mint text-ink/80 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">Team Leadership</span>
+              <span class="bg-mint text-ink/80 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">CRM</span>
+            </div>
+          </div>
+          <div class="bg-white rounded-3xl p-6 card-shadow card-hover">
+            <h3 class="font-display font-semibold text-lg text-ink mb-5">Tools &amp; Tech</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="bg-lavender text-ink/80 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">Figma</span>
+              <span class="bg-lavender text-ink/80 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">Wireframing</span>
+              <span class="bg-lavender text-ink/80 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">Jira</span>
+              <span class="bg-lavender text-ink/80 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">Notion</span>
+              <span class="bg-lavender text-ink/80 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">Miro</span>
+              <span class="bg-lavender text-ink/80 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">Power BI</span>
+              <span class="bg-lavender text-ink/80 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">Trello</span>
+              <span class="bg-lavender text-ink/80 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">Canva</span>
+              <span class="bg-lavender text-ink/80 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">Google Workspace</span>
+              <span class="bg-lavender text-ink/80 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">SQL</span>
+              <span class="bg-lavender text-ink/80 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">Python</span>
+              <span class="bg-lavender text-ink/80 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">JavaScript</span>
+              <span class="bg-lavender text-ink/80 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">HTML</span>
+              <span class="bg-lavender text-ink/80 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">CSS</span>
+              <span class="bg-lavender text-ink/80 px-3.5 py-1.5 rounded-full text-xs font-body font-medium">REST APIs</span>
             </div>
           </div>
         </div>
@@ -1017,11 +1068,11 @@
             <h3 class="font-display font-semibold text-xl text-ink mb-6">Certifications</h3>
             <div class="flex flex-wrap gap-4">
               <div class="stamp-card bg-white p-4 text-center" style="border-color: #10B981;">
-                <span class="font-body text-sm font-semibold text-ink">Microsoft AI Product Manager</span>
+                <a href="https://www.coursera.org/account/accomplishments/professional-cert/certificate/ZOLF1WRQSLSS" target="_blank" rel="noopener noreferrer" class="font-body text-sm font-semibold text-ink underline underline-offset-2">Microsoft AI Product Manager</a>
                 <span class="font-body text-xs text-ink/45 block mt-1">2025</span>
               </div>
               <div class="stamp-card bg-white p-4 text-center" style="border-color: #3B82F6;">
-                <span class="font-body text-sm font-semibold text-ink">GenAI in Business</span>
+                <a href="https://www.coursera.org/account/accomplishments/specialization/certificate/Q2F8RCWQ1TJ1" target="_blank" rel="noopener noreferrer" class="font-body text-sm font-semibold text-ink underline underline-offset-2">GenAI in Business</a>
                 <span class="font-body text-xs text-ink/45 block mt-1">University of Michigan</span>
               </div>
               <div class="stamp-card bg-white p-4 text-center" style="border-color: #8B5CF6;">
@@ -1048,22 +1099,22 @@
             <h3 class="font-display font-semibold text-xl text-ink mb-6">Education</h3>
             <div class="space-y-3">
               <div class="bg-white p-5 rounded-2xl card-shadow border-l-4 border-coral">
-                <span class="font-body font-semibold text-ink text-sm">B.Tech Computer Science &amp; Engineering</span>
+                <span class="font-body font-semibold text-ink text-sm">B.Tech Computer Science &amp; Engineering (Dual Degree)</span>
                 <span class="font-body text-xs text-ink/60 block mt-1">Indian Institute of Technology (IIT) Patna</span>
-                <span class="font-body text-xs text-ink/50">2024–2028 · 4th Semester · CPI: 7.8</span>
+                <span class="font-body text-xs text-ink/50">Jul 2024 – May 2029 · CPI: 7.8/10</span>
               </div>
               <div class="bg-mint/25 p-5 rounded-2xl border-l-4 border-green-400">
                 <span class="font-body font-semibold text-ink text-sm">MBA Digital Business Management</span>
                 <span class="font-body text-xs text-ink/60 block">Indian Institute of Management (IIM) Bodh Gaya</span>
-                <span class="font-body text-xs text-ink/50">2027–2029</span>
+                <span class="font-body text-xs text-ink/50">Jul 2024 – May 2029 · part of the dual degree</span>
               </div>
               <div class="bg-peach/25 p-5 rounded-2xl border-l-4 border-orange-300">
-                <span class="font-body font-semibold text-ink text-sm">Class XII – Sunny's Spring Dale School, Bhandara</span>
+                <span class="font-body font-semibold text-ink text-sm">Class XII – Sunny's Spring Dale School, Nagpur</span>
                 <span class="font-body text-xs text-ink/60 block">CBSE</span>
                 <span class="font-body text-xs text-ink/50">2022–2024 · 91.6%</span>
               </div>
               <div class="bg-lavender/25 p-5 rounded-2xl border-l-4 border-purple-300">
-                <span class="font-body font-semibold text-ink text-sm">Class X – Sunflag School, Bhandara</span>
+                <span class="font-body font-semibold text-ink text-sm">Class X – Sunflag School, Nagpur</span>
                 <span class="font-body text-xs text-ink/60 block">CBSE</span>
                 <span class="font-body text-xs text-ink/50">2020–2022 · 98.6%</span>
               </div>
@@ -1075,30 +1126,12 @@
         <div class="mt-12">
           <h3 class="font-display font-semibold text-xl text-ink mb-6">Achievements &amp; Highlights</h3>
           <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            <div class="bg-sunshine/25 p-4 rounded-2xl flex items-center gap-3 border border-sunshine/40">
-              <span class="text-lg flex-shrink-0"></span>
-              <span class="font-body text-sm text-ink font-medium">AIR 5918 – JEE Advanced (Top 0.4%)</span>
-            </div>
-            <div class="bg-peach/30 p-4 rounded-2xl flex items-center gap-3 border border-peach/50">
-              <span class="text-lg flex-shrink-0"></span>
-              <span class="font-body text-sm text-ink font-medium">Lead Organizer – Mindset Mela 2025</span>
-            </div>
-            <div class="bg-lavender/30 p-4 rounded-2xl flex items-center gap-3 border border-lavender/50">
-              <span class="text-lg flex-shrink-0"></span>
-              <span class="font-body text-sm text-ink font-medium">Structured problem solver</span>
-            </div>
-            <div class="bg-peach/30 p-4 rounded-2xl flex items-center gap-3 border border-peach/50">
-              <span class="text-lg flex-shrink-0"></span>
-              <span class="font-body text-sm text-ink font-medium">Pitch It Up Runner Up – 2026</span>
-            </div>
-            <div class="bg-lavender/30 p-4 rounded-2xl flex items-center gap-3 border border-lavender/50">
-              <span class="text-lg flex-shrink-0"></span>
-              <span class="font-body text-sm text-ink font-medium">Structured problem solver</span>
-            </div>
-            <div class="bg-sunshine/25 p-4 rounded-2xl flex items-center gap-3 border border-sunshine/40">
-              <span class="text-lg flex-shrink-0"></span>
-              <span class="font-body text-sm text-ink font-medium">LOR – IPS Noorul Hasan, SP Bhandara</span>
-            </div>
+            <div class="bg-sunshine/40 p-4 rounded-2xl font-body text-sm text-ink font-medium">Adobe University Hackathon Finalist: Top 8 teams, 301,053 participants</div>
+            <div class="bg-sky/50 p-4 rounded-2xl font-body text-sm text-ink font-medium">First Position, CaseCrux (E-Cell IIT Patna)</div>
+            <div class="bg-lavender/50 p-4 rounded-2xl font-body text-sm text-ink font-medium">Runner Up, Pitch It Up (IC IIT Patna)</div>
+            <div class="bg-sunshine/40 p-4 rounded-2xl font-body text-sm text-ink font-medium">AIR 5918, JEE Advanced</div>
+            <div class="bg-sky/50 p-4 rounded-2xl font-body text-sm text-ink font-medium">98.55 percentile, JEE Main (1.4M+ candidates)</div>
+            <div class="bg-lavender/50 p-4 rounded-2xl font-body text-sm text-ink font-medium">Letter of Recommendation: IPS Noorul Hasan, SP Bhandara</div>
           </div>
         </div>
 
@@ -1126,7 +1159,7 @@
           </details>
           <details>
             <summary class="font-display text-ink">What does Aditya Kuranjekar build?</summary>
-            <p class="font-body text-sm sm:text-base text-ink/70 leading-relaxed px-5 pb-5">Products, mostly with AI in them: Plux, an AI learning buddy; BriefReady, an AI client-brief builder; halfread, a testing tool for AI document readers; Vesta, a crash-safe state store for AI agents; and Nexus Loop, an AI-agent improvement loop.</p>
+            <p class="font-body text-sm sm:text-base text-ink/70 leading-relaxed px-5 pb-5">Products, mostly with AI in them: Plux, an AI learning buddy; BriefReady, an AI client-brief builder; halfread, a testing tool for AI document readers; Vesta, a crash-safe state store for AI agents; Nexus Loop, an AI-agent improvement loop; and the Brand AI Readiness Audit, an Adobe University Hackathon finalist.</p>
           </details>
           <details>
             <summary class="font-display text-ink">What is kuranchy?</summary>

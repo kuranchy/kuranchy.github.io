@@ -10,6 +10,12 @@ Open to Product Manager, AI Product Manager, Technical Product Manager and Forwa
 - [halfread](https://github.com/kuranchy/halfread): Open-source testing tool for AI document readers.
 - [Vesta](https://github.com/kuranchy/vesta): Crash-safe state store for AI agents.
 - [Nexus Loop](https://github.com/kuranchy/Yellow.AI): AI-agent improvement loop. I was team lead for it at Yellow.ai TechQuest.
+- Brand AI Readiness Audit: 7-agent pipeline that diagnoses why AI assistants misquote a brand. Adobe University Hackathon finalist (Top 8 teams).
+
+## Experience
+- Inditronix AI Labs, Product Intern (Oct 2025 - Present)
+- Shiksha Classes, Product & Software Development Intern (May 2026 - Jul 2026)
+- SkillifyMe, Product Brand Intern (Oct 2025 - Dec 2025)
 
 ## Links
 - [Website](https://kuranchy.github.io/)
