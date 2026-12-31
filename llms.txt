@@ -1,8 +1,8 @@
 # Aditya Kuranjekar (kuranchy)
 
-> Product manager. Computer Science at IIT Patna and Digital Business Management at IIM Bodh Gaya (dual degree).
+> AI product manager who also builds. Computer Science at IIT Patna and Digital Business Management at IIM Bodh Gaya (dual degree).
 
-Open to Product Manager, AI Product Manager, Technical Product Manager and Forward Deployed Engineer roles.
+Open mainly to AI Product Manager and Forward Deployed Engineer roles, and to Technical Product Manager roles.
 
 ## Projects
 - [Plux](https://github.com/kuranchy/Plux): AI learning buddy. I was Tech PM for it at Inter IIT Tech Meet 15.0.
@@ -22,4 +22,4 @@ Open to Product Manager, AI Product Manager, Technical Product Manager and Forwa
 - [GitHub](https://github.com/kuranchy)
 - [LinkedIn](https://www.linkedin.com/in/aditya-kuranjekar-ba572130b/)
 - [Instagram](https://www.instagram.com/_aditya.k._12/)
-- [Resume](https://kuranchy.github.io/assets/Aditya_Kuranjekar_PM.pdf)
+- [Resume](https://kuranchy.github.io/assets/Aditya_Kuranjekar_AI_PM.pdf)
