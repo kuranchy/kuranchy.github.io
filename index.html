@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Aditya Kuranjekar | Product Manager</title>
+  <link rel="icon" type="image/jpeg" href="assets/kuranchy.jpg">
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,7 +55,7 @@
       background-size: 8px 8px;
     }
     .sketch-underline {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12'%3E%3Cpath d='M2 8 Q25 2 50 8 T98 6' stroke='%23FFB347' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12'%3E%3Cpath d='M2 8 Q25 2 50 8 T98 6' stroke='%23D99A35' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-position: bottom;
       background-size: 100% 12px;
@@ -116,7 +117,7 @@
       left: 0;
       width: 0;
       height: 1.5px;
-      background: #FF8B7B;
+      background: #3A62DB;
       border-radius: 2px;
       transition: width 0.2s ease-out;
     }
@@ -143,7 +144,7 @@
       align-items: center;
       justify-content: center;
       font-size: 18px;
-      color: #FF8B7B;
+      color: #3A62DB;
     }
     .experience-card.collapsed .toggle-icon { transform: rotate(-90deg); }
     .experience-details {
@@ -162,8 +163,8 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(255,139,123,0.12);
-      color: #FF8B7B;
+      background: rgba(58,98,219,0.12);
+      color: #3A62DB;
       font-size: 0.72rem;
       font-weight: 600;
       letter-spacing: 0.08em;
@@ -179,7 +180,7 @@
       font-weight: 800;
       font-size: 2rem;
       line-height: 1;
-      color: #2D3047;
+      color: #2C2325;
     }
 
     /* Mobile nav */
@@ -187,10 +188,12 @@
 
     @media (max-width: 768px) {
       .experience-card {
-        border-left: 3px solid #FF8B7B;
+        border-left: 3px solid #3A62DB;
         padding-left: 16px;
       }
-      .nav-desktop { display: none; }
+      .nav-desktop { justify-content: center; }
+      .nav-desktop > span { display: none; }
+      .nav-desktop > div { gap: 12px; font-size: 13px; }
       .hero-name { font-size: 2.8rem !important; line-height: 1.1; }
       .hero-tagline { font-size: 1.25rem !important; }
     }
@@ -226,8 +229,15 @@
     /* Divider line */
     .section-divider {
       height: 1px;
-      background: linear-gradient(to right, transparent, rgba(45,48,71,0.1), transparent);
+      background: linear-gradient(to right, transparent, rgba(44,35,37,0.1), transparent);
       margin: 0 auto;
+    }
+
+    /* Keep muted text readable (4.5:1 or better) */
+    .text-ink\/25, .text-ink\/35, .text-ink\/40, .text-ink\/45, .text-ink\/50, .text-ink\/55, .text-ink\/60 { color: rgba(44,35,37,0.75) !important; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
     }
   </style>
   <script>
@@ -240,15 +250,15 @@
             'handwritten': ['Caveat', 'cursive']
           },
           colors: {
-            'canvas': '#FBF8F3',
-            'cream': '#FFF9F0',
-            'peach': '#FFE5D9',
-            'mint': '#D8F3DC',
-            'lavender': '#E8E0F0',
-            'sky': '#D0E8F2',
-            'coral': '#FF8B7B',
-            'sunshine': '#FFD93D',
-            'ink': '#2D3047'
+            'canvas': '#FDF9F2',
+            'cream': '#FFF8EA',
+            'peach': '#FFE9BD',
+            'mint': '#DCF1FB',
+            'lavender': '#E4EAFC',
+            'sky': '#C4E8F8',
+            'coral': '#3A62DB',
+            'sunshine': '#FFC95C',
+            'ink': '#2C2325'
           }
         }
       }
@@ -270,12 +280,12 @@
           <a href="#skills" class="nav-link text-ink/70 hover:text-coral">Skills</a>
           <a href="#contact" class="nav-link text-ink/70 hover:text-coral">Contact</a>
         </div>
-        <a href="https://drive.google.com/drive/folders/1ilf73XtcqoJXcA6-w28FS4nePwLQojrI?usp=drive_link" target="_blank" rel="noopener noreferrer" class="bg-ink text-white text-xs px-4 py-2 rounded-full font-medium cta-btn hidden sm:block">Resume</a>
+        <a href="assets/Aditya_Kuranjekar_PM.pdf" target="_blank" rel="noopener noreferrer" class="bg-ink text-white text-xs px-4 py-2 rounded-full font-medium cta-btn hidden sm:block">Resume</a>
       </div>
     </nav>
 
     <!-- Hero Section -->
-    <section class="relative pt-28 sm:pt-36 pb-20 px-5 sm:px-8 overflow-hidden">
+    <section class="relative pt-28 sm:pt-36 pb-20 px-5 sm:px-8 overflow-hidden bg-sky/60">
       <!-- Background decorations -->
       <div class="absolute top-16 left-8 w-40 h-40 bg-peach/25 rounded-full blur-3xl pointer-events-none"></div>
       <div class="absolute top-32 right-16 w-48 h-48 bg-mint/30 rounded-full blur-3xl pointer-events-none"></div>
@@ -308,6 +318,12 @@
             <!-- Name -->
             <h1 id="hero-name" class="font-display font-bold text-ink leading-tight hero-name" style="font-size: clamp(2.6rem, 5vw, 4.5rem);">Aditya<br>Kuranjekar</h1>
 
+            <!-- Handle -->
+            <a href="https://github.com/kuranchy" target="_blank" rel="noopener noreferrer" class="flex w-fit items-center gap-3 group">
+              <img src="assets/kuranchy.jpg" alt="kuranchy avatar: cartoon biting a papad" width="80" height="80" class="w-20 h-20 rounded-full border-2 border-ink bg-sky transition-transform duration-200 group-hover:-rotate-6">
+              <span class="font-handwritten text-3xl text-ink">kuranchy</span>
+            </a>
+
             <!-- Title tags -->
             <div id="hero-title" class="flex flex-wrap items-center gap-2">
               <span class="bg-coral/15 text-coral px-4 py-1.5 rounded-full font-body text-xs font-semibold tracking-wide uppercase">Product Manager</span>
@@ -322,14 +338,14 @@
 
             <!-- CTA Buttons -->
             <div class="flex flex-wrap gap-3 pt-3">
-              <a href="#leadership" class="relative group">
+              <a href="#leadership" class="relative group lg:mr-14">
                 <div class="bg-ink text-white px-7 py-3.5 rounded-2xl font-body font-medium text-sm cta-btn card-shadow">View My Work</div>
                 <svg class="absolute -right-14 top-1/2 -translate-y-1/2 w-12 h-12 text-coral hidden lg:block" viewBox="0 0 60 60">
                   <path d="M5 40 Q20 20 50 25" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="100" style="animation: draw-line 1s ease forwards;"/>
                   <path d="M42 18 L50 25 L42 32" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
                 </svg>
               </a>
-              <a href="https://drive.google.com/drive/folders/1ilf73XtcqoJXcA6-w28FS4nePwLQojrI?usp=drive_link" target="_blank" rel="noopener noreferrer" class="bg-sunshine text-ink px-7 py-3.5 rounded-2xl font-body font-medium text-sm cta-btn card-shadow">Resume</a>
+              <a href="assets/Aditya_Kuranjekar_PM.pdf" target="_blank" rel="noopener noreferrer" class="bg-sunshine text-ink px-7 py-3.5 rounded-2xl font-body font-medium text-sm cta-btn card-shadow">Resume</a>
               <a href="#contact" class="bg-white text-ink px-7 py-3.5 rounded-2xl font-body font-medium text-sm cta-btn card-shadow border border-ink/10 hover:border-coral">Let's Talk</a>
             </div>
           </div>
@@ -349,8 +365,8 @@
               <p class="font-handwritten text-lg text-ink/80">From idea to execution</p>
             </div>
             <svg class="absolute inset-0 w-full h-full pointer-events-none" style="overflow:visible;">
-              <path d="M100 50 Q150 100 80 150" stroke="#FF8B7B" stroke-width="1.5" stroke-dasharray="5,5" fill="none" opacity="0.4"/>
-              <path d="M200 200 Q180 250 220 300" stroke="#D8F3DC" stroke-width="1.5" stroke-dasharray="5,5" fill="none" opacity="0.4"/>
+              <path d="M100 50 Q150 100 80 150" stroke="#3A62DB" stroke-width="1.5" stroke-dasharray="5,5" fill="none" opacity="0.4"/>
+              <path d="M200 200 Q180 250 220 300" stroke="#C4E8F8" stroke-width="1.5" stroke-dasharray="5,5" fill="none" opacity="0.4"/>
             </svg>
           </div>
 
@@ -553,13 +569,86 @@
           Turning concepts into functional products. From ideation to shipped MVPs—user-first thinking at every step.
         </p>
 
+        <div class="grid sm:grid-cols-2 lg:grid-cols-6 gap-6 mb-8">
+
+          <div class="project-card lg:col-span-3 flex flex-col bg-white rounded-3xl p-6 card-shadow">
+            <h3 class="font-display text-xl font-bold text-ink mb-2">Plux</h3>
+            <p class="font-body text-sm text-ink/70 mb-4 leading-relaxed">AI learning buddy. I was Tech PM for it at Inter IIT Tech Meet 15.0.</p>
+            <div class="flex flex-wrap gap-2 mb-4">
+                <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">Python</span>
+                <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">FastAPI</span>
+                <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">PostgreSQL</span>
+                <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">LLM Evals</span>
+            </div>
+            <div class="flex flex-wrap gap-4 mt-auto">
+                <a href="https://github.com/kuranchy/Plux" target="_blank" rel="noopener noreferrer" aria-label="Plux: GitHub" class="text-coral font-body text-sm font-medium hover:underline">GitHub →</a>
+            </div>
+          </div>
+
+          <div class="project-card lg:col-span-3 flex flex-col bg-white rounded-3xl p-6 card-shadow">
+            <h3 class="font-display text-xl font-bold text-ink mb-2">BriefReady</h3>
+            <p class="font-body text-sm text-ink/70 mb-4 leading-relaxed">AI client-brief builder that uses the Gemini API.</p>
+            <div class="flex flex-wrap gap-2 mb-4">
+                <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">Gemini API</span>
+                <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">TypeScript</span>
+                <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">React</span>
+                <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">Cloudflare Workers</span>
+            </div>
+            <div class="flex flex-wrap gap-4 mt-auto">
+                <a href="https://briefready.briefready.workers.dev" target="_blank" rel="noopener noreferrer" aria-label="BriefReady: Live" class="text-coral font-body text-sm font-medium hover:underline">Live →</a>
+                <a href="https://github.com/kuranchy/briefready" target="_blank" rel="noopener noreferrer" aria-label="BriefReady: GitHub" class="text-coral font-body text-sm font-medium hover:underline">GitHub →</a>
+            </div>
+          </div>
+
+          <div class="project-card lg:col-span-2 flex flex-col bg-white rounded-3xl p-6 card-shadow">
+            <h3 class="font-display text-xl font-bold text-ink mb-2">halfread</h3>
+            <p class="font-body text-sm text-ink/70 mb-4 leading-relaxed">Open-source testing tool for AI document readers.</p>
+            <div class="flex flex-wrap gap-2 mb-4">
+                <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">Python</span>
+                <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">GitHub Actions</span>
+            </div>
+            <div class="flex flex-wrap gap-4 mt-auto">
+                <a href="https://kuranchy.github.io/halfread/" target="_blank" rel="noopener noreferrer" aria-label="halfread: Live" class="text-coral font-body text-sm font-medium hover:underline">Live →</a>
+                <a href="https://github.com/kuranchy/halfread" target="_blank" rel="noopener noreferrer" aria-label="halfread: GitHub" class="text-coral font-body text-sm font-medium hover:underline">GitHub →</a>
+                <a href="https://github.com/dl1683/irys-stateful-swarms/pull/60" target="_blank" rel="noopener noreferrer" aria-label="halfread: Pull Request" class="text-coral font-body text-sm font-medium hover:underline">Pull Request →</a>
+            </div>
+          </div>
+
+          <div class="project-card lg:col-span-2 flex flex-col bg-white rounded-3xl p-6 card-shadow">
+            <h3 class="font-display text-xl font-bold text-ink mb-2">Vesta</h3>
+            <p class="font-body text-sm text-ink/70 mb-4 leading-relaxed">Crash-safe state store for AI agents.</p>
+            <div class="flex flex-wrap gap-2 mb-4">
+                <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">C++23</span>
+                <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">Write-Ahead Log</span>
+                <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">Docker</span>
+                <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">Python SDK</span>
+            </div>
+            <div class="flex flex-wrap gap-4 mt-auto">
+                <a href="https://github.com/kuranchy/vesta" target="_blank" rel="noopener noreferrer" aria-label="Vesta: GitHub" class="text-coral font-body text-sm font-medium hover:underline">GitHub →</a>
+            </div>
+          </div>
+
+          <div class="project-card sm:col-span-2 lg:col-span-2 flex flex-col bg-white rounded-3xl p-6 card-shadow">
+            <h3 class="font-display text-xl font-bold text-ink mb-2">Nexus Loop</h3>
+            <p class="font-body text-sm text-ink/70 mb-4 leading-relaxed">AI-agent improvement loop. I was team lead for it at Yellow.ai TechQuest.</p>
+            <div class="flex flex-wrap gap-2 mb-4">
+                <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">FastAPI</span>
+                <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">DuckDB</span>
+                <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">React</span>
+            </div>
+            <div class="flex flex-wrap gap-4 mt-auto">
+                <a href="https://github.com/kuranchy/Yellow.AI" target="_blank" rel="noopener noreferrer" aria-label="Nexus Loop: GitHub" class="text-coral font-body text-sm font-medium hover:underline">GitHub →</a>
+            </div>
+          </div>
+        </div>
+
         <div class="grid sm:grid-cols-2 gap-8">
 
           <!-- Project 1: AirHub -->
           <div class="project-card bg-white rounded-3xl overflow-hidden card-shadow" style="transform: rotate(-0.8deg);">
             <div class="relative h-56 overflow-hidden bg-gradient-to-br from-sky/20 to-peach/20">
-              <a href="https://github.com/AdityaKuranjekar/AirHub-Travel-Stay-Booking-Platform" target="_blank" rel="noopener noreferrer" class="block w-full h-full">
-                <img src="https://raw.githubusercontent.com/AdityaKuranjekar/AdityaKuranjekar.github.io/main/assets/AirHub.jpeg"
+              <a href="https://github.com/kuranchy/AirHub-Travel-Stay-Booking-Platform" target="_blank" rel="noopener noreferrer" class="block w-full h-full">
+                <img src="assets/AirHub.jpeg"
                      alt="AirHub" loading="lazy"
                      class="project-img w-full h-full object-cover"
                      onerror="this.style.background='#e5e7eb';">
@@ -567,7 +656,7 @@
               <div class="absolute top-3.5 right-3.5 bg-sunshine text-ink px-3 py-1 rounded-full font-body text-xs font-bold rotate-6 shadow-[3px_3px_0px_rgba(0,0,0,0.1)] transition-all duration-200 ease-out hover:rotate-0 hover:scale-105 cursor-default z-10">Live</div>
             </div>
             <div class="p-6">
-              <a href="https://github.com/AdityaKuranjekar/AirHub-Travel-Stay-Booking-Platform" target="_blank" rel="noopener noreferrer" class="inline-block">
+              <a href="https://github.com/kuranchy/AirHub-Travel-Stay-Booking-Platform" target="_blank" rel="noopener noreferrer" class="inline-block">
                 <h3 class="font-display text-xl sm:text-2xl font-bold text-ink hover:text-coral transition-colors duration-200 mb-2">AirHub</h3>
               </a>
               <p class="font-body text-sm text-ink/60 mb-4 leading-relaxed">Real-time flight booking platform with smart search, dynamic pricing, and seamless UX. Built with focus on traveler pain points and conversion optimization.</p>
@@ -576,7 +665,7 @@
                 <span class="bg-coral/15 text-coral px-3 py-1 rounded-full text-xs font-body font-medium">Product Design</span>
                 <span class="bg-coral/15 text-coral px-3 py-1 rounded-full text-xs font-body font-medium">UX Research</span>
               </div>
-              <a href="https://github.com/AdityaKuranjekar/AirHub-Travel-Stay-Booking-Platform" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-coral font-body text-sm font-medium hover:gap-3 transition-all duration-200">
+              <a href="https://github.com/kuranchy/AirHub-Travel-Stay-Booking-Platform" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-coral font-body text-sm font-medium hover:gap-3 transition-all duration-200">
                 <span>View on GitHub</span>
                 <span>→</span>
               </a>
@@ -586,7 +675,7 @@
           <!-- Project 2: Campus Errands -->
           <div class="project-card bg-white rounded-3xl overflow-hidden card-shadow" style="transform: rotate(0.8deg);">
             <div class="relative h-56 overflow-hidden bg-gradient-to-br from-mint/20 to-lavender/20">
-              <img src="https://raw.githubusercontent.com/AdityaKuranjekar/AdityaKuranjekar.github.io/main/assets/Campus%20Errands.png"
+              <img src="assets/Campus%20Errands.png"
                    alt="Campus Errands" loading="lazy"
                    class="project-img w-full h-full object-cover"
                    onerror="this.style.background='#e5e7eb';">
@@ -624,7 +713,7 @@
           <div class="relative mt-6">
             <div class="bg-white rounded-3xl p-6 sm:p-8 card-shadow card-hover relative">
               <a href="https://www.instagram.com/ecell_iitpatna/" target="_blank" rel="noopener noreferrer" class="absolute -top-6 -right-4 sm:-right-6 z-20 block hover:scale-105 transition-transform duration-200">
-                <img src="https://raw.githubusercontent.com/AdityaKuranjekar/AdityaKuranjekar.github.io/main/assets/E-Cell.jpeg" alt="E-Cell IIT Patna" loading="lazy" class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl card-shadow object-cover" onerror="this.style.background='#e5e7eb'; this.style.borderRadius='16px';">
+                <img src="assets/E-Cell.jpeg" alt="E-Cell IIT Patna" loading="lazy" class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl card-shadow object-cover" onerror="this.style.background='#e5e7eb'; this.style.borderRadius='16px';">
               </a>
 
               <div class="bg-coral/15 px-3 py-1.5 rounded-full inline-flex items-center gap-2 mb-5" style="transform: rotate(-2deg);">
@@ -660,7 +749,7 @@
           <div class="relative mt-6">
             <div class="bg-white rounded-3xl p-6 sm:p-8 card-shadow card-hover relative">
               <a href="https://www.instagram.com/reel/DMM0HTxKxfC/?utm_source=ig_web_copy_link" target="_blank" rel="noopener noreferrer" class="absolute -top-6 -right-4 sm:-right-6 z-20 block hover:scale-105 transition-transform duration-200">
-                <img src="https://raw.githubusercontent.com/AdityaKuranjekar/AdityaKuranjekar.github.io/main/assets/MindsetMela.jpeg" alt="Mindset Mela 2025" loading="lazy" class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl card-shadow object-cover" onerror="this.style.background='#e5e7eb'; this.style.borderRadius='16px';">
+                <img src="assets/MindsetMela.jpeg" alt="Mindset Mela 2025" loading="lazy" class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl card-shadow object-cover" onerror="this.style.background='#e5e7eb'; this.style.borderRadius='16px';">
               </a>
 
               <div class="bg-coral/15 px-3 py-1.5 rounded-full inline-flex items-center gap-2 mb-5" style="transform: rotate(1deg);">
@@ -851,7 +940,7 @@
 
         <!-- Resume CTA -->
         <div class="mt-12 text-center">
-          <a href="https://drive.google.com/drive/folders/1ilf73XtcqoJXcA6-w28FS4nePwLQojrI?usp=drive_link" target="_blank" rel="noopener noreferrer"
+          <a href="assets/Aditya_Kuranjekar_PM.pdf" target="_blank" rel="noopener noreferrer"
              class="inline-block bg-ink text-white px-9 py-4 rounded-full font-body font-semibold text-sm card-shadow cta-btn wiggle-animation">
             Download Full Resume
           </a>
@@ -886,7 +975,7 @@
               </a>
             </div>
             <div class="flex flex-wrap justify-center gap-3">
-              <a href="https://github.com/adityakuranjekar" target="_blank" rel="noopener noreferrer"
+              <a href="https://github.com/kuranchy" target="_blank" rel="noopener noreferrer"
                  class="bg-white text-ink px-5 py-3 rounded-full font-body font-medium text-sm cta-btn flex items-center gap-2 border border-ink/10">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
                 <span>GitHub</span>
@@ -926,11 +1015,11 @@
       contact_email: 'adityak12work@gmail.com',
       contact_phone: '+91-8275298045',
       contact_linkedin: 'https://www.linkedin.com/in/aditya-kuranjekar-ba572130b/',
-      primary_color: '#FBF8F3',
+      primary_color: '#FDF9F2',
       secondary_color: '#FFFFFF',
-      text_color: '#2D3047',
-      accent_color: '#FF8B7B',
-      highlight_color: '#FFD93D',
+      text_color: '#2C2325',
+      accent_color: '#3A62DB',
+      highlight_color: '#FFC95C',
       font_family: 'Syne',
       font_size: 16
     };
