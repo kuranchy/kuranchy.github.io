@@ -3,7 +3,7 @@
  <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aditya Kuranjekar | Product Manager</title>
+  <title>Aditya Kuranjekar | Regular everyday normal PM</title>
   <link rel="icon" type="image/jpeg" href="assets/kuranchy.jpg">
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -233,6 +233,33 @@
       margin: 0 auto;
     }
 
+    /* "normal" snaps like a papad */
+    .crack { position: relative; display: inline-block; color: #3A62DB; }
+    .crack .half { display: inline-block; transition: transform 0.25s ease-out; }
+    .crack .l { clip-path: polygon(0 0, 54% 0, 47% 28%, 56% 50%, 46% 72%, 52% 100%, 0 100%); transform: translate(-2px, 0) rotate(-3deg); animation: snap-l 0.4s 0.9s ease-out backwards; }
+    .crack .r { position: absolute; left: 0; top: 0; clip-path: polygon(54% 0, 100% 0, 100% 100%, 52% 100%, 46% 72%, 56% 50%, 47% 28%); transform: translate(3px, 3px) rotate(4deg); animation: snap-r 0.4s 0.9s ease-out backwards; }
+    .crack:hover .l { transform: translate(-5px, -1px) rotate(-6deg); }
+    .crack:hover .r { transform: translate(7px, 6px) rotate(8deg); }
+    .crack i { position: absolute; bottom: -4px; width: 7px; height: 6px; background: #D99A35; clip-path: polygon(50% 0, 100% 100%, 0 70%); animation: crumb 0.5s 0.9s ease-out backwards; }
+    @keyframes snap-l { from { transform: none; } }
+    @keyframes snap-r { from { transform: none; } }
+    @keyframes crumb { from { opacity: 0; transform: translateY(-18px) rotate(90deg); } }
+
+    /* Avatar crunch */
+    .crunch-btn { border-radius: 9999px; position: relative; display: block; }
+    .crunch-btn:focus-visible { outline: 4px solid #3A62DB; outline-offset: 6px; }
+    .crunch-btn.crunching img { animation: shake 0.35s ease-in-out; }
+    .shard { position: absolute; left: 50%; top: 72%; width: 22px; height: 20px; background: #FFC95C; border-bottom: 3px solid #D99A35; pointer-events: none; animation: fly 0.7s ease-out forwards; }
+    @keyframes shake { 20% { transform: translate(-7px, 2px) rotate(-3deg); } 45% { transform: translate(6px, -2px) rotate(3deg); } 70% { transform: translate(-3px, 1px) rotate(-1deg); } }
+    @keyframes fly { to { transform: translate(var(--x), var(--y)) rotate(var(--t)); opacity: 0; } }
+
+    /* A bite out of the project card */
+    .bite { position: relative; overflow: hidden; }
+    .bite::after { content: ''; position: absolute; top: 0; right: 0; width: 74px; height: 74px; z-index: 5; pointer-events: none;
+      background: radial-gradient(circle at 100% 0, #FDF9F2 33px, transparent 34px), radial-gradient(circle at 46px 3px, #FDF9F2 15px, transparent 16px), radial-gradient(circle at 57px 24px, #FDF9F2 16px, transparent 17px), radial-gradient(circle at 72px 41px, #FDF9F2 14px, transparent 15px);
+      transform: scale(0); transform-origin: top right; transition: transform 0.2s ease-out; }
+    .bite:hover::after, .bite:focus-within::after { transform: scale(1); }
+
     /* Keep muted text readable (4.5:1 or better) */
     .text-ink\/25, .text-ink\/35, .text-ink\/40, .text-ink\/45, .text-ink\/50, .text-ink\/55, .text-ink\/60 { color: rgba(44,35,37,0.75) !important; }
 
@@ -296,33 +323,22 @@
       <div class="max-w-6xl mx-auto relative">
         <div class="grid lg:grid-cols-12 gap-10 items-center">
 
-          <!-- Profile Image -->
-          <div class="lg:col-span-2 flex justify-center lg:justify-end relative z-20">
-            <div class="relative group cursor-pointer">
-              <img src="https://res.cloudinary.com/djs8jpcpm/image/upload/v1771354609/Aditya_Image_yydlgu.jpg"
-                   alt="Aditya Kuranjekar" loading="lazy"
-                   class="w-36 h-36 sm:w-44 sm:h-44 lg:w-48 lg:h-48 rounded-2xl card-shadow object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04]"
-                   onerror="this.style.background='#e5e7eb'; this.style.borderRadius='16px';">
-              <div class="absolute -bottom-3 -right-3 bg-coral text-white w-11 h-11 rounded-full flex items-center justify-center text-sm font-bold card-shadow select-none">PM</div>
-            </div>
-          </div>
-
           <!-- Left content -->
-          <div class="lg:col-span-5 space-y-5">
+          <div class="lg:col-span-7 space-y-5">
             <!-- Status badge -->
             <div class="inline-flex items-center gap-2.5 bg-white rounded-full px-4 py-2 card-shadow float-animation">
               <span class="w-2.5 h-2.5 bg-green-400 rounded-full pulse-soft flex-shrink-0"></span>
               <span class="font-body text-xs text-ink/60 font-medium tracking-wide">Open to Opportunities</span>
             </div>
 
-            <!-- Name -->
-            <h1 id="hero-name" class="font-display font-bold text-ink leading-tight hero-name" style="font-size: clamp(2.6rem, 5vw, 4.5rem);">Aditya<br>Kuranjekar</h1>
-
-            <!-- Handle -->
-            <a href="https://github.com/kuranchy" target="_blank" rel="noopener noreferrer" class="flex w-fit items-center gap-3 group">
-              <img src="assets/kuranchy.jpg" alt="kuranchy avatar: cartoon biting a papad" width="80" height="80" class="w-20 h-20 rounded-full border-2 border-ink bg-sky transition-transform duration-200 group-hover:-rotate-6">
-              <span class="font-handwritten text-3xl text-ink">kuranchy</span>
-            </a>
+            <!-- Name + headline -->
+            <h1 class="font-display font-bold text-ink">
+              <span class="flex flex-wrap items-baseline gap-x-3">
+                <span id="hero-name" class="text-xl sm:text-2xl">Aditya Kuranjekar</span>
+                <a href="https://github.com/kuranchy" target="_blank" rel="noopener noreferrer" class="font-handwritten font-normal text-2xl text-coral hover:underline">@kuranchy</a>
+              </span>
+              <span class="block mt-3" style="font-size: clamp(2.2rem, 4.6vw, 3.6rem); line-height: 1.12;">Just a regular everyday <span class="crack"><span class="sr-only">normal</span><span class="half l" aria-hidden="true">normal</span><span class="half r" aria-hidden="true">normal</span><i style="left:44%" aria-hidden="true"></i><i style="left:58%; bottom:-10px" aria-hidden="true"></i><i style="left:51%; bottom:-16px" aria-hidden="true"></i></span> product manager.</span>
+            </h1>
 
             <!-- Title tags -->
             <div id="hero-title" class="flex flex-wrap items-center gap-2">
@@ -350,24 +366,18 @@
             </div>
           </div>
 
-          <!-- Right decorative sticky notes -->
-          <div class="lg:col-span-5 relative h-80 hidden lg:block">
-            <div class="absolute top-0 right-4 bg-sunshine p-4 w-44 sticky-note float-animation rounded-md">
-              <p class="font-handwritten text-lg text-ink/80">"Ship → Learn → Iterate"</p>
+          <!-- Avatar: click to crunch -->
+          <div class="lg:col-span-5 relative flex flex-col items-center order-first lg:order-none">
+            <button type="button" id="crunch" class="crunch-btn" aria-label="Crunch the papad">
+              <img src="assets/kuranchy.jpg" alt="kuranchy avatar: a cartoon of Aditya biting a papad" width="512" height="512" class="w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96 rounded-full border-4 border-ink bg-sky card-shadow">
+            </button>
+            <p class="font-handwritten text-xl text-ink mt-3">click for a normal amount of crunch <span id="crunch-word" class="font-bold text-coral" aria-live="polite"></span></p>
+            <div class="hidden lg:block absolute -top-6 right-0 bg-sunshine p-3 w-40 sticky-note rounded-md">
+              <p class="font-handwritten text-lg text-ink">"Ship → Learn → Iterate"</p>
             </div>
-            <div class="absolute top-24 left-0 bg-peach p-4 w-48 sticky-note float-animation-delayed rounded-md">
-              <p class="font-handwritten text-lg text-ink/80">Product at intersection of tech + business</p>
+            <div class="hidden lg:block absolute bottom-6 -left-4 bg-white p-3 w-40 sticky-note rounded-md">
+              <p class="font-handwritten text-lg text-ink">User research = Product direction</p>
             </div>
-            <div class="absolute bottom-20 right-12 bg-mint p-4 w-44 sticky-note float-animation rounded-md">
-              <p class="font-handwritten text-lg text-ink/80">User research = Product direction</p>
-            </div>
-            <div class="absolute bottom-0 left-8 bg-lavender p-4 w-44 sticky-note float-animation-delayed rounded-md">
-              <p class="font-handwritten text-lg text-ink/80">From idea to execution</p>
-            </div>
-            <svg class="absolute inset-0 w-full h-full pointer-events-none" style="overflow:visible;">
-              <path d="M100 50 Q150 100 80 150" stroke="#3A62DB" stroke-width="1.5" stroke-dasharray="5,5" fill="none" opacity="0.4"/>
-              <path d="M200 200 Q180 250 220 300" stroke="#C4E8F8" stroke-width="1.5" stroke-dasharray="5,5" fill="none" opacity="0.4"/>
-            </svg>
           </div>
 
         </div>
@@ -401,10 +411,10 @@
     <!-- About Section -->
     <section id="about" class="py-20 px-5 sm:px-8 relative">
       <div class="max-w-6xl mx-auto">
-        <div class="flex items-center gap-4 mb-10">
+        <div class="flex flex-wrap items-center gap-4 mb-10">
           <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink">About Me</h2>
           <div class="flex-1 h-px bg-ink/10"></div>
-          <span class="font-handwritten text-2xl text-coral -rotate-6">who dis?</span>
+          <span class="font-handwritten text-2xl text-coral -rotate-6">a normal amount about me</span>
         </div>
 
         <div class="grid md:grid-cols-3 gap-6">
@@ -420,6 +430,10 @@
 
           <!-- Strength cards -->
           <div class="space-y-3.5">
+            <div class="relative w-40 mx-auto mb-6">
+              <img src="https://res.cloudinary.com/djs8jpcpm/image/upload/v1771354609/Aditya_Image_yydlgu.jpg" alt="Aditya Kuranjekar" loading="lazy" width="160" height="160" class="w-40 h-40 rounded-2xl card-shadow object-cover">
+              <div class="absolute -bottom-3 -right-3 bg-coral text-white w-11 h-11 rounded-full flex items-center justify-center text-sm font-bold card-shadow select-none">PM</div>
+            </div>
             <div class="bg-peach p-5 rounded-2xl sticky-note">
               <h3 class="font-display font-semibold text-ink text-sm mb-1.5"> Research-Driven</h3>
               <p class="font-body text-xs sm:text-sm text-ink/65">Research → Personas → Strategy</p>
@@ -444,7 +458,7 @@
       <div class="absolute top-0 right-0 w-72 h-72 bg-coral/8 rounded-full blur-3xl pointer-events-none"></div>
       <div class="max-w-6xl mx-auto relative">
         <div class="flex flex-wrap items-end gap-3 mb-4">
-          <span class="font-handwritten text-xl text-ink/45 -rotate-6">my journey</span>
+          <span class="font-handwritten text-xl text-ink/45 -rotate-6">normal jobs, done normally</span>
           <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink">Product Stories</h2>
         </div>
         <p class="font-body text-sm sm:text-base text-ink/55 mb-12 max-w-2xl leading-relaxed">
@@ -562,7 +576,7 @@
     <section id="projects" class="py-20 px-5 sm:px-8 relative">
       <div class="max-w-6xl mx-auto">
         <div class="flex flex-wrap items-end gap-3 mb-4">
-          <span class="font-handwritten text-xl text-ink/45 -rotate-6">shipping ideas</span>
+          <span class="font-handwritten text-xl text-ink/45 -rotate-6">normal things a normal person builds</span>
           <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink">Personal Projects</h2>
         </div>
         <p class="font-body text-sm sm:text-base text-ink/55 mb-12 max-w-2xl leading-relaxed">
@@ -571,73 +585,88 @@
 
         <div class="grid sm:grid-cols-2 lg:grid-cols-6 gap-6 mb-8">
 
-          <div class="project-card lg:col-span-3 flex flex-col bg-white rounded-3xl p-6 card-shadow">
-            <h3 class="font-display text-xl font-bold text-ink mb-2">Plux</h3>
-            <p class="font-body text-sm text-ink/70 mb-4 leading-relaxed">AI learning buddy. I was Tech PM for it at Inter IIT Tech Meet 15.0.</p>
-            <div class="flex flex-wrap gap-2 mb-4">
-                <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">Python</span>
-                <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">FastAPI</span>
-                <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">PostgreSQL</span>
-                <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">LLM Evals</span>
-            </div>
-            <div class="flex flex-wrap gap-4 mt-auto">
-                <a href="https://github.com/kuranchy/Plux" target="_blank" rel="noopener noreferrer" aria-label="Plux: GitHub" class="text-coral font-body text-sm font-medium hover:underline">GitHub →</a>
-            </div>
-          </div>
-
-          <div class="project-card lg:col-span-3 flex flex-col bg-white rounded-3xl p-6 card-shadow">
-            <h3 class="font-display text-xl font-bold text-ink mb-2">BriefReady</h3>
-            <p class="font-body text-sm text-ink/70 mb-4 leading-relaxed">AI client-brief builder that uses the Gemini API.</p>
-            <div class="flex flex-wrap gap-2 mb-4">
-                <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">Gemini API</span>
-                <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">TypeScript</span>
-                <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">React</span>
-                <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">Cloudflare Workers</span>
-            </div>
-            <div class="flex flex-wrap gap-4 mt-auto">
-                <a href="https://briefready.briefready.workers.dev" target="_blank" rel="noopener noreferrer" aria-label="BriefReady: Live" class="text-coral font-body text-sm font-medium hover:underline">Live →</a>
-                <a href="https://github.com/kuranchy/briefready" target="_blank" rel="noopener noreferrer" aria-label="BriefReady: GitHub" class="text-coral font-body text-sm font-medium hover:underline">GitHub →</a>
+          <div class="project-card bite sm:col-span-2 lg:col-span-6 flex flex-col lg:flex-row lg:items-center bg-white rounded-3xl card-shadow">
+            <div class="lg:w-3/5 overflow-hidden"><img src="assets/plux.jpg" alt="Plux logo" loading="lazy" width="1200" height="750" class="project-img block w-full h-auto"></div>
+            <div class="lg:w-2/5 lg:p-8 p-6 flex flex-col">
+              <h3 class="font-display text-2xl sm:text-3xl font-bold text-ink mb-2">Plux</h3>
+              <p class="font-body text-sm text-ink/70 mb-4 leading-relaxed">AI learning buddy. I was Tech PM for it at Inter IIT Tech Meet 15.0.</p>
+              <div class="flex flex-wrap gap-2 mb-4">
+                  <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">Python</span>
+                  <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">FastAPI</span>
+                  <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">PostgreSQL</span>
+                  <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">LLM Evals</span>
+              </div>
+              <div class="flex flex-wrap gap-4 mt-auto">
+                  <a href="https://github.com/kuranchy/Plux" target="_blank" rel="noopener noreferrer" aria-label="Plux: GitHub" class="text-coral font-body text-sm font-medium hover:underline">GitHub →</a>
+              </div>
             </div>
           </div>
 
-          <div class="project-card lg:col-span-2 flex flex-col bg-white rounded-3xl p-6 card-shadow">
-            <h3 class="font-display text-xl font-bold text-ink mb-2">halfread</h3>
-            <p class="font-body text-sm text-ink/70 mb-4 leading-relaxed">Open-source testing tool for AI document readers.</p>
-            <div class="flex flex-wrap gap-2 mb-4">
-                <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">Python</span>
-                <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">GitHub Actions</span>
-            </div>
-            <div class="flex flex-wrap gap-4 mt-auto">
-                <a href="https://kuranchy.github.io/halfread/" target="_blank" rel="noopener noreferrer" aria-label="halfread: Live" class="text-coral font-body text-sm font-medium hover:underline">Live →</a>
-                <a href="https://github.com/kuranchy/halfread" target="_blank" rel="noopener noreferrer" aria-label="halfread: GitHub" class="text-coral font-body text-sm font-medium hover:underline">GitHub →</a>
-                <a href="https://github.com/dl1683/irys-stateful-swarms/pull/60" target="_blank" rel="noopener noreferrer" aria-label="halfread: Pull Request" class="text-coral font-body text-sm font-medium hover:underline">Pull Request →</a>
-            </div>
-          </div>
-
-          <div class="project-card lg:col-span-2 flex flex-col bg-white rounded-3xl p-6 card-shadow">
-            <h3 class="font-display text-xl font-bold text-ink mb-2">Vesta</h3>
-            <p class="font-body text-sm text-ink/70 mb-4 leading-relaxed">Crash-safe state store for AI agents.</p>
-            <div class="flex flex-wrap gap-2 mb-4">
-                <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">C++23</span>
-                <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">Write-Ahead Log</span>
-                <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">Docker</span>
-                <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">Python SDK</span>
-            </div>
-            <div class="flex flex-wrap gap-4 mt-auto">
-                <a href="https://github.com/kuranchy/vesta" target="_blank" rel="noopener noreferrer" aria-label="Vesta: GitHub" class="text-coral font-body text-sm font-medium hover:underline">GitHub →</a>
+          <div class="project-card bite lg:col-span-4 flex flex-col  bg-white rounded-3xl card-shadow">
+            <div class=" overflow-hidden"><img src="assets/briefready.jpg" alt="BriefReady home page with a sample client message and what is missing from it" loading="lazy" width="1200" height="750" class="project-img block w-full h-auto"></div>
+            <div class="flex-1 p-6 flex flex-col">
+              <h3 class="font-display text-xl font-bold text-ink mb-2">BriefReady</h3>
+              <p class="font-body text-sm text-ink/70 mb-4 leading-relaxed">AI client-brief builder that uses the Gemini API.</p>
+              <div class="flex flex-wrap gap-2 mb-4">
+                  <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">Gemini API</span>
+                  <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">TypeScript</span>
+                  <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">React</span>
+                  <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">Cloudflare Workers</span>
+              </div>
+              <div class="flex flex-wrap gap-4 mt-auto">
+                  <a href="https://briefready.briefready.workers.dev" target="_blank" rel="noopener noreferrer" aria-label="BriefReady: Live" class="text-coral font-body text-sm font-medium hover:underline">Live →</a>
+                  <a href="https://github.com/kuranchy/briefready" target="_blank" rel="noopener noreferrer" aria-label="BriefReady: GitHub" class="text-coral font-body text-sm font-medium hover:underline">GitHub →</a>
+              </div>
             </div>
           </div>
 
-          <div class="project-card sm:col-span-2 lg:col-span-2 flex flex-col bg-white rounded-3xl p-6 card-shadow">
-            <h3 class="font-display text-xl font-bold text-ink mb-2">Nexus Loop</h3>
-            <p class="font-body text-sm text-ink/70 mb-4 leading-relaxed">AI-agent improvement loop. I was team lead for it at Yellow.ai TechQuest.</p>
-            <div class="flex flex-wrap gap-2 mb-4">
-                <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">FastAPI</span>
-                <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">DuckDB</span>
-                <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">React</span>
+          <div class="project-card bite lg:col-span-2 flex flex-col  bg-white rounded-3xl card-shadow">
+            <div class=" overflow-hidden"><img src="assets/halfread.jpg" alt="halfread demo asking why an AI might say not found" loading="lazy" width="1200" height="750" class="project-img block w-full h-auto"></div>
+            <div class="flex-1 p-6 flex flex-col">
+              <h3 class="font-display text-xl font-bold text-ink mb-2">halfread</h3>
+              <p class="font-body text-sm text-ink/70 mb-4 leading-relaxed">Open-source testing tool for AI document readers.</p>
+              <div class="flex flex-wrap gap-2 mb-4">
+                  <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">Python</span>
+                  <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">GitHub Actions</span>
+              </div>
+              <div class="flex flex-wrap gap-4 mt-auto">
+                  <a href="https://kuranchy.github.io/halfread/" target="_blank" rel="noopener noreferrer" aria-label="halfread: Live" class="text-coral font-body text-sm font-medium hover:underline">Live →</a>
+                  <a href="https://github.com/kuranchy/halfread" target="_blank" rel="noopener noreferrer" aria-label="halfread: GitHub" class="text-coral font-body text-sm font-medium hover:underline">GitHub →</a>
+                  <a href="https://github.com/dl1683/irys-stateful-swarms/pull/60" target="_blank" rel="noopener noreferrer" aria-label="halfread: Pull Request" class="text-coral font-body text-sm font-medium hover:underline">Pull Request →</a>
+              </div>
             </div>
-            <div class="flex flex-wrap gap-4 mt-auto">
-                <a href="https://github.com/kuranchy/Yellow.AI" target="_blank" rel="noopener noreferrer" aria-label="Nexus Loop: GitHub" class="text-coral font-body text-sm font-medium hover:underline">GitHub →</a>
+          </div>
+
+          <div class="project-card bite lg:col-span-2 flex flex-col  bg-white rounded-3xl card-shadow">
+            <div class=" overflow-hidden"><img src="assets/vesta.jpg" alt="Vesta crash testing results table" loading="lazy" width="1200" height="750" class="project-img block w-full h-auto"></div>
+            <div class="flex-1 p-6 flex flex-col">
+              <h3 class="font-display text-xl font-bold text-ink mb-2">Vesta</h3>
+              <p class="font-body text-sm text-ink/70 mb-4 leading-relaxed">Crash-safe state store for AI agents.</p>
+              <div class="flex flex-wrap gap-2 mb-4">
+                  <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">C++23</span>
+                  <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">Write-Ahead Log</span>
+                  <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">Docker</span>
+                  <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">Python SDK</span>
+              </div>
+              <div class="flex flex-wrap gap-4 mt-auto">
+                  <a href="https://github.com/kuranchy/vesta" target="_blank" rel="noopener noreferrer" aria-label="Vesta: GitHub" class="text-coral font-body text-sm font-medium hover:underline">GitHub →</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card bite sm:col-span-2 lg:col-span-4 flex flex-col  bg-white rounded-3xl card-shadow">
+            <div class=" overflow-hidden"><img src="assets/nexus-loop.jpg" alt="Nexus Loop issues dashboard with fixes awaiting a decision" loading="lazy" width="1200" height="750" class="project-img block w-full h-auto"></div>
+            <div class="flex-1 p-6 flex flex-col">
+              <h3 class="font-display text-xl font-bold text-ink mb-2">Nexus Loop</h3>
+              <p class="font-body text-sm text-ink/70 mb-4 leading-relaxed">AI-agent improvement loop. I was team lead for it at Yellow.ai TechQuest.</p>
+              <div class="flex flex-wrap gap-2 mb-4">
+                  <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">FastAPI</span>
+                  <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">DuckDB</span>
+                  <span class="bg-mint text-ink/70 px-3 py-1 rounded-full text-xs font-body font-medium">React</span>
+              </div>
+              <div class="flex flex-wrap gap-4 mt-auto">
+                  <a href="https://github.com/kuranchy/Yellow.AI" target="_blank" rel="noopener noreferrer" aria-label="Nexus Loop: GitHub" class="text-coral font-body text-sm font-medium hover:underline">GitHub →</a>
+              </div>
             </div>
           </div>
         </div>
@@ -645,7 +674,7 @@
         <div class="grid sm:grid-cols-2 gap-8">
 
           <!-- Project 1: AirHub -->
-          <div class="project-card bg-white rounded-3xl overflow-hidden card-shadow" style="transform: rotate(-0.8deg);">
+          <div class="project-card bite bg-white rounded-3xl overflow-hidden card-shadow" style="transform: rotate(-0.8deg);">
             <div class="relative h-56 overflow-hidden bg-gradient-to-br from-sky/20 to-peach/20">
               <a href="https://github.com/kuranchy/AirHub-Travel-Stay-Booking-Platform" target="_blank" rel="noopener noreferrer" class="block w-full h-full">
                 <img src="assets/AirHub.jpeg"
@@ -673,7 +702,7 @@
           </div>
 
           <!-- Project 2: Campus Errands -->
-          <div class="project-card bg-white rounded-3xl overflow-hidden card-shadow" style="transform: rotate(0.8deg);">
+          <div class="project-card bite bg-white rounded-3xl overflow-hidden card-shadow" style="transform: rotate(0.8deg);">
             <div class="relative h-56 overflow-hidden bg-gradient-to-br from-mint/20 to-lavender/20">
               <img src="assets/Campus%20Errands.png"
                    alt="Campus Errands" loading="lazy"
@@ -702,7 +731,7 @@
     <section id="leadership" class="py-20 px-5 sm:px-8 relative">
       <div class="max-w-6xl mx-auto">
         <div class="text-center mb-12">
-          <span class="font-handwritten text-xl text-coral">leadership</span>
+          <span class="font-handwritten text-xl text-coral">leading, in a normal way</span>
           <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink mt-1">Impact &amp; Ownership</h2>
           <p class="font-body text-sm sm:text-base text-ink/55 mt-3 max-w-lg mx-auto leading-relaxed">Treating initiatives like product launches. Stakeholder alignment, execution clarity, measurable outcomes.</p>
         </div>
@@ -793,7 +822,7 @@
       <div class="max-w-6xl mx-auto relative">
         <div class="flex flex-wrap items-end gap-3 mb-4">
           <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink">Skills &amp; Toolkit</h2>
-          <span class="font-handwritten text-lg text-ink/45">( the weapons in my arsenal )</span>
+          <span class="font-handwritten text-lg text-ink/45">( standard-issue human skills )</span>
         </div>
         <div class="h-px bg-ink/8 mb-10 max-w-2xl"></div>
 
@@ -957,7 +986,7 @@
           <!-- Paper clip decoration -->
           <div class="absolute -top-6 left-10 w-7 h-14 border-4 border-ink/25 rounded-full" style="border-bottom: none;"></div>
           <div class="text-center" style="transform: rotate(0.8deg);">
-            <span class="font-handwritten text-xl text-ink/55">let's connect! ☕</span>
+            <span class="font-handwritten text-xl text-ink/55">send a normal email ☕</span>
             <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink mt-2 mb-5">Let's Build Something Meaningful</h2>
             <p class="font-body text-sm sm:text-base text-ink/65 mb-8 max-w-md mx-auto leading-relaxed">
               I'm always open to conversations about product, strategy, or interesting ideas. Whether it's a mentorship opportunity, collaboration, or just exchanging thoughts—reach out!
@@ -1121,6 +1150,28 @@
     } else {
       onConfigChange(defaultConfig);
     }
+
+    // Crunch the avatar
+    const crunch = document.getElementById('crunch');
+    crunch.addEventListener('click', () => {
+      document.getElementById('crunch-word').textContent = '';
+      setTimeout(() => { document.getElementById('crunch-word').textContent = 'crunch.'; }, 30);
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      crunch.classList.remove('crunching');
+      void crunch.offsetWidth;
+      crunch.classList.add('crunching');
+      for (let i = 0; i < 12; i++) {
+        const shard = document.createElement('span');
+        shard.className = 'shard';
+        const angle = (i / 12) * Math.PI * 2, reach = 110 + Math.random() * 70;
+        shard.style.setProperty('--x', `${Math.cos(angle) * reach}px`);
+        shard.style.setProperty('--y', `${Math.sin(angle) * reach}px`);
+        shard.style.setProperty('--t', `${Math.random() * 360}deg`);
+        shard.style.clipPath = `polygon(${Math.random() * 40}% 0, 100% ${Math.random() * 60}%, ${40 + Math.random() * 60}% 100%, 0 ${50 + Math.random() * 50}%)`;
+        shard.addEventListener('animationend', () => shard.remove());
+        crunch.appendChild(shard);
+      }
+    });
 
     // Smooth scroll
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
